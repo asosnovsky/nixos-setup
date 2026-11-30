@@ -5,6 +5,7 @@ A lightweight Python daemon that reads multi-touch events from a touchscreen via
 **Now with built-in defaults** — just run `niri-touchscreen-gestures` with no arguments to get started with sensible 3- and 4-finger gesture mappings.
 
 It works by:
+
 - Listening to absolute multi-touch (MT) events from an evdev touchscreen device
 - Tracking finger start/end positions, timing, and movement vectors
 - Classifying swipes (up/down/left/right), taps, double-taps, long-taps, and continuous
@@ -126,11 +127,13 @@ rules that only apply while that app has focus (matched by its Wayland `app_id`,
 niri's `FocusedWindow` IPC query) and take priority over `[global]` for the same key.
 
 Gesture keys:
+
 - `"<N>-finger-<direction>"` — swipe, `direction` = `up`/`down`/`left`/`right`
 - `"1-finger-tap"` / `"1-finger-double-tap"` / `"1-finger-long-tap"` — tap gestures
 - `"<N>-finger-scroll"` — continuous drag scroll (currently supported for `N = 2`)
 
 Action values:
+
 - A niri action name (see below, or
   [niri's config.rs](https://github.com/YaLTeR/niri/blob/main/src/niri/config.rs))
 - `"forward:click-left"` / `"forward:click-right"` / `"forward:scroll"` — synthetic input
@@ -176,6 +179,7 @@ NIRI_SOCKET=/run/user/$(id -u)/niri/socket \
 ```
 
 The project uses:
+
 - [`hatchling`](https://hatch.pypa.io/) for building
 - `pydantic` for config validation
 - Pure functions where possible for testability
@@ -192,4 +196,4 @@ MIT. See [LICENSE](LICENSE) (or the `default.nix` meta).
 
 ---
 
-**Part of [nixos-setup](https://github.com/skykanin/nixos-setup)** by Ari Sosnovsky.
+**Part of [nixos-setup](https://github.com/asosnovsky/nixos-setup)** by Ari Sosnovsky.

@@ -36,7 +36,7 @@ python3.pkgs.buildPythonApplication {
 
   meta = {
     description = "Touchscreen gesture detector for niri (2/3/4-finger swipes → niri actions, plus click/scroll forwarding to the focused app). Just run `niri-touchscreen-gestures` — no config needed.";
-    homepage = "https://github.com/skykanin/nixos-setup";
+    homepage = "https://github.com/asosnovsky/nixos-setup";
     license = lib.licenses.mit;
     sourceProvenance = [ lib.sourceTypes.fromSource ];
     platforms = lib.platforms.linux;

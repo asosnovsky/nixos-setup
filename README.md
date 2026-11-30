@@ -31,7 +31,7 @@ Custom packages and helpers are exported for reuse:
 
 ```nix
 {
-  inputs.nixos-setup.url = "github:skykanin/nixos-setup";
+  inputs.nixos-setup.url = "github:asosnovsky/nixos-setup";
 
   outputs = { nixos-setup, ... }:
     let
