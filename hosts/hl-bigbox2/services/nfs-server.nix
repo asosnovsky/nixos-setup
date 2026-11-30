@@ -1,6 +1,8 @@
 { ... }:
 let
   ports = {
+    rpcbindPort = 111;
+    nfsdPort = 2049;
     lockdPort = 4001;
     mountdPort = 4002;
     statdPort = 4000;
