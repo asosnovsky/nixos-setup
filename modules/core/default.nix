@@ -33,6 +33,8 @@
         buzz-cli = final.callPackage ../../pkgs/buzz-cli { };
         # Delta Editor (Zed Industries) prebuilt tarball, see pkgs/delta-editor.
         delta-editor = final.callPackage ../../pkgs/delta-editor { };
+        # Grok Bot desktop agent (.deb + electron_43-bin), see pkgs/grok-bot.
+        grok-bot = final.callPackage ../../pkgs/grok-bot { };
 
         # herdr (herdrdev/herdr) — see flake.nix input.
         herdr = herdr.packages.${final.stdenv.hostPlatform.system}.default;

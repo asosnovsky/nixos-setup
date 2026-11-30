@@ -16,8 +16,8 @@ core/
 
 ## What lives here
 
-- **Overlays** (`default.nix`): exposes the `pkgs/` packages — `grok-cli`, `colibri` (+`colibri-rocm`), `niri-touchscreen-gestures`,
-  `buzz-desktop`, — and patches `python3Packages.pipx` to skip its flaky install check on nixpkgs 26.05.
+- **Overlays** (`default.nix`): exposes the `pkgs/` packages — `colibri` (+`colibri-rocm`), `llama-cpp-halo` (+ cpu/cuda), `niri-touchscreen-gestures`,
+  `buzz-desktop`, `buzz-cli`, `delta-editor`, `grok-bot` — plus flake inputs `herdr`, `flox_dev`, `skygqts`, `hermenix`. Also patches `python3Packages.pipx` to skip its flaky install check on nixpkgs 26.05.
 - **Distributed builds** (`default.nix`): registers `bigbox1.lab.internal` and
   `fwdesk.lab.internal` as remote `x86_64-linux` build machines and enables
   `builders-use-substitutes`.

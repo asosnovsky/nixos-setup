@@ -341,6 +341,7 @@
           ds4 = my-nixpkgs.legacyPackages.${system}.ds4;
           buzz-desktop = lib.pkgs.${system}.buzz-desktop;
           delta-editor = lib.pkgs.${system}.delta-editor;
+          grok-bot = lib.pkgs.${system}.grok-bot;
           colibri = lib.pkgs.${system}.colibri;
           llama-cpp-halo = lib.pkgs.${system}.llama-cpp-halo;
           herdr = herdr.packages.${system}.default;

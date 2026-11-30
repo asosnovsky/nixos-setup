@@ -131,6 +131,7 @@ in
       looprail.packages.${pkgs.stdenv.hostPlatform.system}.looprail
       hermenix
       unstablePkgs.pi-coding-agent
+      grok-bot
 
       # Remote & CLI tools
       unstablePkgs.et

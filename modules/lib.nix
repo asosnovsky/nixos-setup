@@ -32,6 +32,7 @@ let
           buzz-desktop = final.callPackage ../pkgs/buzz-desktop { };
           buzz-cli = final.callPackage ../pkgs/buzz-cli { };
           delta-editor = final.callPackage ../pkgs/delta-editor { };
+          grok-bot = final.callPackage ../pkgs/grok-bot { };
         })
       ];
     }

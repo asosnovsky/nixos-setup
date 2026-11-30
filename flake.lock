@@ -2118,16 +2118,16 @@
         "nixpkgs": "nixpkgs_11"
       },
       "locked": {
-        "lastModified": 1795656157,
-        "narHash": "sha256-h/7bR0Gtq5HYDnHMX6k5deAWB/L5ymW7rt1pHUArxwI=",
+        "lastModified": 1795933919,
+        "narHash": "sha256-vMd41+9P5Ck5OuskaDZY3KKuM6lb1MU3iqJ3uuzJ7Yw=",
         "ref": "refs/heads/main",
-        "rev": "74a0e21a8950c20dc1a6a6d0f1bc1718003de591",
-        "revCount": 662,
+        "rev": "c50275df9607ad349e2ed6d289a7bac1eb83e5b9",
+        "revCount": 885,
         "type": "git",
         "url": "https://github.com/SkyG-Org/Looprail.git"
       },
       "original": {
-        "rev": "74a0e21a8950c20dc1a6a6d0f1bc1718003de591",
+        "rev": "c50275df9607ad349e2ed6d289a7bac1eb83e5b9",
         "type": "git",
         "url": "https://github.com/SkyG-Org/Looprail.git"
       }
@@ -2201,11 +2201,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795701438,
-        "narHash": "sha256-idVxi6WhMRsqPL9DWep7PJQu+4NBM54hYIfeJNregTU=",
+        "lastModified": 1795969272,
+        "narHash": "sha256-7rCpR2k+2uAwzw29FgF/gxTNIMdZbDym2w6l1Tfs5OE=",
         "ref": "refs/heads/main",
-        "rev": "13672f2e11cfdfa3b7efb8042ec0ff258365ba1d",
-        "revCount": 1723,
+        "rev": "8f2dc4908faf18aa5a79f0205eed6c017d91151d",
+        "revCount": 1731,
         "type": "git",
         "url": "ssh://git@github.com/SkyG-Org/nBot.git"
       },
