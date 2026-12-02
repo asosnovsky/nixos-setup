@@ -1,4 +1,4 @@
-{ myPkgs, ... }:
+{ config, lib, myPkgs, ... }:
 let
   ports = { ds4 = 8000; };
 in
@@ -17,8 +17,11 @@ in
     cors = true;
     environment.HSA_ENABLE_SDMA = "0";
     openFirewall = true;
-    autoStart = false;
     extraArgs = [ "--kv-cache-reject-different-quant" ];
-    extraServiceConfig.TimeoutStopSec = "300";
+  };
+
+  systemd.services.ds4-server = lib.mkIf config.services.ds4.enable {
+    wantedBy = lib.mkForce [ ];
+    serviceConfig.TimeoutStopSec = "300";
   };
 }

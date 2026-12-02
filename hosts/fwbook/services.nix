@@ -15,6 +15,14 @@
 
   programs.kdeconnect.enable = true;
 
+  # Pods installs its user unit under share/systemd/user.
+  systemd.packages = [
+    (pkgs.linkFarm "pods-systemd" {
+      "lib/systemd/user/podsd.service" = "${pkgs.superwhisper-pods}/share/systemd/user/podsd.service";
+    })
+  ];
+  systemd.user.targets.graphical-session.wants = [ "podsd.service" ];
+
   # Bluetooth tray applet
   systemd.user.services.blueman-applet = {
     description = "Blueman applet";
