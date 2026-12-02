@@ -6,7 +6,7 @@
       go
       pipx
       uv
-      zed-editor-fhs
+      zed-editor
       nix-prefetch
       herdr
       mangohud

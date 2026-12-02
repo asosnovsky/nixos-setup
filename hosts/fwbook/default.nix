@@ -74,7 +74,6 @@
   nix.settings.cores = 4;
   nix.settings.max-jobs = 10;
   skyg.nixos.common.nh.flake = "/home/ari/nixos-setup";
-  virtualisation.waydroid.enable = true;
 
   programs.dms-greeter = {
     enable = true;

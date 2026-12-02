@@ -2740,6 +2740,19 @@
         "url": "https://flakehub.com/f/NixOS/nixpkgs/0"
       }
     },
+    "nixpkgs_15": {
+      "locked": {
+        "lastModified": 1796090349,
+        "narHash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI=",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1794872590,
@@ -2936,6 +2949,24 @@
         "owner": "basecamp",
         "ref": "v4.0.4",
         "repo": "omarchy",
+        "type": "github"
+      }
+    },
+    "pods": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_15"
+      },
+      "locked": {
+        "lastModified": 1796230947,
+        "narHash": "sha256-XMIOerVq8tZfFpib9CV9IBeo9pDez+IbEu94SWvrvRw=",
+        "owner": "superultrainc",
+        "repo": "pods",
+        "rev": "dee346a8ad9f06b9516a58a0aa35eb14dc56fa3f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "superultrainc",
+        "repo": "pods",
         "type": "github"
       }
     },
@@ -3174,14 +3205,15 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "pods": "pods"
       },
       "locked": {
-        "lastModified": 1793122942,
-        "narHash": "sha256-J7Jl1K9lAqHoBFffl0fVMwz9Dfe/uD3bduvqetpZlas=",
+        "lastModified": 1796242942,
+        "narHash": "sha256-zl6JYzQT9JcWI7KYGoD+yKBzpkbDv8BtaMMicdTgo1g=",
         "ref": "refs/heads/main",
-        "rev": "3cb0d69d10511aba56ff1459615028309d628b79",
-        "revCount": 40,
+        "rev": "38e8139a208c073110959b93b1434170c3135372",
+        "revCount": 44,
         "type": "git",
         "url": "ssh://gitea@gitea.app.internal:22/ari/skygqts.git"
       },

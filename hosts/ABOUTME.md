@@ -13,7 +13,7 @@ hosts/
 │   ├── hardware.nix               #   Kernel params, GPU tuning, boot (large hosts only)
 │   ├── networking.nix             #   Firewall, NFS mounts, DNS (large hosts only)
 │   ├── containers.nix             #   Container service groups (hl-minipc1, hl-minipc2)
-│   ├── config-links.nix           #   skyg.configLinks: files from configs/ linked into ~ (fwbook)
+│   ├── config-links.nix           #   skyg.configLinks: files from configs/ linked into ~; Noctalia plugin list (fwbook)
 │   └── ...                        #   Additional host-specific sub-files as needed
 ├── <hostname>.hardware-configuration.nix  # Generated — DO NOT EDIT
 ├── <hostname>.disko.nix                   # Declarative disk layout (hl-fws1 only)

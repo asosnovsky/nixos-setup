@@ -18,7 +18,7 @@
   # Pods installs its user unit under share/systemd/user.
   systemd.packages = [
     (pkgs.linkFarm "pods-systemd" {
-      "lib/systemd/user/podsd.service" = "${pkgs.superwhisper-pods}/share/systemd/user/podsd.service";
+      "lib/systemd/user/podsd.service" = "${pkgs.skygqts.pods}/share/systemd/user/podsd.service";
     })
   ];
   systemd.user.targets.graphical-session.wants = [ "podsd.service" ];

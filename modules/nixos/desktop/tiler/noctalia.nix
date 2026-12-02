@@ -24,6 +24,15 @@ let
     configName = cfg.configLink.name;
     configType = "noctalia";
   };
+  # The stock "Noctalia" entry only starts the shell, so add one for settings.
+  settingsEntry = pkgs.makeDesktopItem {
+    name = "noctalia-settings";
+    desktopName = "Noctalia Settings";
+    exec = "noctalia msg settings-open";
+    icon = "noctalia";
+    categories = [ "Settings" ];
+    keywords = [ "settings" "preferences" "bar" "shell" ];
+  };
 in
 {
   options = {
@@ -36,7 +45,7 @@ in
     };
   };
   config = lib.mkIf cfg.enable {
-    environment.systemPackages = [ noctaliaPkg ] ++ (lib.optionals cfg.configLink.mountAsSource [ bakedConfig ]);
+    environment.systemPackages = [ noctaliaPkg settingsEntry ] ++ (lib.optionals cfg.configLink.mountAsSource [ bakedConfig ]);
 
     # Symlink ~/.config/noctalia -> configs/<configName>/noctalia (host-specific).
     system.userActivationScripts.noctaliaCfg = lib.mkIf cfg.configLink.enable {

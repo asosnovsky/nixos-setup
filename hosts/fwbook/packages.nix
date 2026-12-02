@@ -1,9 +1,5 @@
 { pkgs, unstablePkgs, looprail, ... }:
 let
-  podsSrc = builtins.fetchTarball {
-    url = "https://codeload.github.com/superultrainc/pods/tar.gz/refs/tags/v1.0.0";
-    sha256 = "sha256-mD2czLv7SIm4XXCPYvvs8bhiV5ydMSxEY5kfMIIGzdU=";
-  };
   gdk = pkgs.google-cloud-sdk.withExtraComponents (
     with pkgs.google-cloud-sdk.components;
     [
@@ -26,9 +22,6 @@ in
       # The desktop portal from unstable: 1.20.4 leaks memory with many short-lived
       # clients (flatpak/xdg-desktop-portal#1416, fixed in 1.21.0).
       xdg-desktop-portal = unstablePkgs.xdg-desktop-portal;
-      superwhisper-pods = unstablePkgs.callPackage (podsSrc + "/packaging/nix/package.nix") {
-        inherit (unstablePkgs.rustPackages_1_100) rustPlatform;
-      };
     })
   ];
 
@@ -92,7 +85,7 @@ in
 
       # Disks & hardware
       libusb1
-      superwhisper-pods
+      skygqts.pods
       lshw
       parted
       gparted-full
@@ -126,7 +119,7 @@ in
 
       # Editors
       unstablePkgs.vscode
-      unstablePkgs.zed-editor-fhs
+      unstablePkgs.zed-editor
       code-cursor-fhs
 
       # Agents & LLM tools

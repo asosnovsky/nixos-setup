@@ -15,4 +15,3 @@ Key non-negotiable rules from that file:
   `secrets/`.
 - Never add `imports = [...]` to host files.
 - Never commit or create branches unless explicitly asked.
-- Also read [`.agents/Agent.md`](.agents/Agent.md) for full repository context.
