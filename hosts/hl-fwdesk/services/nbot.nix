@@ -26,38 +26,12 @@ let
       timeout = "10s";
     };
 
-    # Goose settings sent to every container (also on fws1).
-    # Values come from the nbot-goose secret.
     agent_env = {
-      COMMAND_CODE_API_KEY = "$COMMAND_CODE_API_KEY";
       GH_TOKEN = "$GH_TOKEN";
       DIAGNIX_KEY = "$DIAGNIX_KEY";
       GOMODCACHE = "/var/cache/go/mod";
       GOCACHE = "/var/cache/go/build";
     };
-
-    model_providers = [
-      {
-        id = "custom_commandcode";
-        name = "Command Code";
-        key_env = "COMMAND_CODE_API_KEY";
-        models = [
-          "deepseek/deepseek-v4-flash"
-          "minimax/minimax-m3.1-flash"
-          "minimaxai/minimax-m3"
-          "anthropic/claude-opus-5-5"
-          "anthropic/claude-sonnet-5-5"
-          "anthropic/claude-haiku-5-5"
-          "reflection/beam:free"
-          "moonshotai/kimi-k3"
-          "moonshotai/kimi-k2.7-code"
-          "zai-org/glm-5.3"
-          "z-ai/glm-5.3-flash"
-          "xai/grok-4.7"
-          "openai/gpt-6.1-sol"
-        ];
-      }
-    ];
 
     container = { memory_mb = 4096; cpus = 1.0; };
     max_container = { memory_mb = 16384; cpus = 4; };
