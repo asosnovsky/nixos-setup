@@ -12,6 +12,8 @@ server/
 ├── admin.nix      # skyg.server.admin — www-data group/user for shared web data
 
 ├── timers.nix     # skyg.server.timers — generic attrset → systemd timer+oneshot service
+├── github-runners.nix # skyg.nixos.server.githubRunners — one or more self-hosted
+│                  #   GitHub runner pools, each in its own containers + cache dir
 ├── acme/          # skyg.server.acme — Let's Encrypt certs via DNS-01 (lego), no internet exposure
 ├── arrs/          # *arr media-automation stack (prowlarr/sonarr/radarr) + postgres
 ├── dns/           # Local DNS resolver, certbot, local CA
@@ -41,6 +43,7 @@ server/
 
 ```
 skyg.server.admin.enable          → admin.nix
+skyg.nixos.server.githubRunners.* → github-runners.nix (pools.<name>.*, user/uid/gid)
 
 skyg.server.timers.<name>         → timers.nix
 skyg.server.acme.*                → acme/

@@ -2100,11 +2100,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796168542,
-        "narHash": "sha256-0z8jftWqsC26tWbU9Utln4Cz0MSx4x2GrZD+B0L8fKs=",
+        "lastModified": 1796309498,
+        "narHash": "sha256-81ezhsPXVwHJi8QrgvLQwumH5Z4QnVCB/1BdM57XysM=",
         "ref": "refs/heads/main",
-        "rev": "e67c98913e019b30b96b8515c143eeecc8f4faf6",
-        "revCount": 1178,
+        "rev": "5da82cd37429aba6cfc4ff730959e4675c62022a",
+        "revCount": 1301,
         "type": "git",
         "url": "ssh://git@github.com/SkyG-Org/LoopRail.git"
       },

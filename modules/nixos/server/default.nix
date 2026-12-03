@@ -10,6 +10,7 @@
     ./services
     ./timers.nix
     ./dns
+    ./github-runners.nix
     ./portainer.nix
   ];
 }
