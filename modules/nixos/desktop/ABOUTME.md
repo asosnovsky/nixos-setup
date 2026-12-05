@@ -10,7 +10,7 @@ have their own sub-options so a host enables only the stack it actually uses.
 desktop/
 ├── default.nix    # skyg.nixos.desktop.enable — display manager, dbus, xdg portals
 │                  #                       slimMode — skip Xorg/browser/heavy desktop apps
-├── tiler/         # Tiling WMs (niri / hyprland) + DankMaterialShell + swww
+├── tiler/         # Tiling WMs (niri / hyprland) + noctalia/quickshell + swww
 ├── stylix/        # System theming via Stylix (gruvbox-dark-hard) + fixed GTK/Qt app theme links
 ├── crypto.nix     # skyg.nixos.desktop.crypto — hardware wallet apps + udev rules
 ├── printers.nix   # CUPS printing + drivers (always on when desktop enabled)
@@ -62,5 +62,6 @@ skyg.nixos.desktop.fixes.*         → fixes/
 
 - Nothing in this tree should activate unless `skyg.nixos.desktop.enable` is set — gate new
   modules accordingly (most check `config.skyg.nixos.desktop.enable`).
-- Greeter/login is handled by DankMaterialShell on tiler hosts; do not configure
+- Greeter/login is handled by the DMS greeter (`programs.dms-greeter`, from the
+  `dank-greeter` flake input) on tiler hosts — the DMS shell itself is not used; do not configure
   `services.greetd` manually (see the repo-root `GUIDELINES.md`).

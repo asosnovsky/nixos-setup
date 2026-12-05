@@ -43,7 +43,6 @@ let
     stylix.nixosModules.stylix
     nix-flatpak.nixosModules.nix-flatpak
     agenix.nixosModules.default
-    specialArgs.dms.nixosModules.dank-material-shell
     specialArgs.dank-greeter.nixosModules.default
     specialArgs.nix-index-database.nixosModules.nix-index
     specialArgs.hermes-agent.nixosModules.default

@@ -33,7 +33,7 @@ split under `conf/` and pulled in with `require()`.
   intentionally no waybar/hyprpanel. Noctalia's binds and window rule live in
   `conf/noctalia/`.
 - **Keybinds:** `conf/keybindings.lua` mirrors `configs/niri/shared/binds.kdl`
-  and `configs/niri/dms/binds.kdl` as closely as Hyprland allows. `Mod+Alt+E`
+  as closely as Hyprland allows. `Mod+Alt+E`
   opens this file in Zed (`zeditor`), mirroring niri's `Mod+Alt+E` ->
   `shared/binds.kdl`. Windows are moved around with `Mod+Ctrl+arrows`
   (`Mod+Ctrl+Left/Right` move in a direction, `Mod+Ctrl+Up/Down` move to a
@@ -60,8 +60,6 @@ hypr/
 ├── speak-selection.nu           # piper TTS of primary selection (bound to Mod+M); press again to stop; --cache reuses audio
 ├── xdph.conf                    # xdph screencopy workaround (force_shm); hyprlang, read by xdph itself
 ├── .luarc.json                  # lua-language-server config (library = ../../hypr-types)
-├── dms/                         # DMS-auto-generated Hyprland overrides (colors/layout/windowrules);
-│                                # not loaded by default — require() them from hyprland.lua to enable
 └── conf/
     ├── env.lua                  # cursor size + Wayland/Qt/Electron env hints (hl.env)
     ├── general.lua              # scrolling layout, gaps/border/rounding (hl.config)

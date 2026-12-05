@@ -39,18 +39,14 @@
     nixpkgs-unstable.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1";
     # my fork of nixpkgs
     my-nixpkgs.url = "github:asosnovsky/nixpkgs/ds4-init";
+    # Flox
     flox.url = "github:flox/flox/latest";
     # nix-index database (for nix-index and comma)
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # DankShell
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    # DankShell greeter (moved out of the dms repo)
+    # DankShell greeter
     dank-greeter = {
       url = "github:AvengeMedia/dank-greeter";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -113,7 +109,6 @@
     , hyprlauncher
     , hyprland
     , my-nixpkgs
-    , dms
     , dank-greeter
     , noctalia
     , git-hooks
@@ -186,7 +181,6 @@
                 nixpkgs-unstable
                 nixpkgs-slack
                 my-nixpkgs
-                dms
                 dank-greeter
                 noctalia
                 nix-index-database

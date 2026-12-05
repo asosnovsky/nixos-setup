@@ -27,7 +27,7 @@ buildNpmPackage rec {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = lib.fakeHash;
+  npmDepsHash = "sha256-mT06nLY/I9UKyhWTslOVqm7mQzY23ZmLIcJAgARq96Y=";
 
   dontNpmBuild = true;
 

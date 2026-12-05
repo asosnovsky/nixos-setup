@@ -28,7 +28,6 @@ scripts. This is how user-level config is managed here (no Home Manager).
 | `fwbook/hypr/`       | Hyprland config for `fwbook` (scrolling layout; noctalia shell, binds+rules in `conf/noctalia/`); linked to `~/.config/hypr` |
 | `hl-fwdesk/hypr/`    | Hyprland config for `hl-fwdesk` (Steam console); **baked into the build** via `mountAsSource`, linked to `~/.config/hypr`                             |
 | `hl-pi1/hypr/`       | Hyprland config for `hl-pi1` (clock box); linked to `~/.config/hypr`                                                                                  |
-| `hl-fws1/hypr/`      | Hyprland config for `hl-fws1` (remote slim desktop); **baked into the build** via `mountAsSource`, linked to `~/.config/hypr`                         |
 | `hl-pi1/quickshell/` | Quickshell configs for `hl-pi1` (full-screen clock + calendar); linked to `~/.config/quickshell`                                                      |
 | `fwbook/quickshell/` | Quickshell configs for `fwbook` (scrolling overview); linked to `~/.config/quickshell`                                                                |
 | `extra.nu` | Extra NuShell helpers |
