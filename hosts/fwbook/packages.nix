@@ -131,6 +131,8 @@ in
       unstablePkgs.herdr
       unstablePkgs.codex
       unstablePkgs.codex-acp
+      unstablePkgs.opencode
+      command-code
       looprail.packages.${pkgs.stdenv.hostPlatform.system}.looprail
       hermenix
       unstablePkgs.pi-coding-agent

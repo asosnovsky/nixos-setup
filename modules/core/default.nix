@@ -35,6 +35,8 @@
         delta-editor = final.callPackage ../../pkgs/delta-editor { };
         # Grok Bot desktop agent (.deb + electron_43-bin), see pkgs/grok-bot.
         grok-bot = final.callPackage ../../pkgs/grok-bot { };
+        # Command Code (commandcode.ai) CLI from npm, see pkgs/command-code.
+        command-code = final.callPackage ../../pkgs/command-code { };
 
         # herdr (herdrdev/herdr) — see flake.nix input.
         herdr = herdr.packages.${final.stdenv.hostPlatform.system}.default;

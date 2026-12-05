@@ -97,15 +97,6 @@ The shell/utility apps that were previously installed unconditionally with Hyprl
 whose Hyprland config actually invokes these (e.g. `fwbook`) enable the flag; a pure
 clock box (`hl-pi1`) does not.
 
-### Omarchy (nixarchy) shell — fwbook
-
-`fwbook` still installs the Omarchy (nixarchy) shell package — no nixarchy
-NixOS/HM modules — from `hosts/fwbook/omarchy.nix` (the `omarchy` package + its
-runtime deps + `OMARCHY_PATH` + `userActivationScripts.omarchyConfig` linking
-`~/.config/omarchy` -> `configs/fwbook/omarchy`). It is not started: Hyprland
-runs noctalia, and the Omarchy autostart line and binds
-(`configs/fwbook/hypr/conf/omarchy/`) are commented out.
-
 ## Conventions
 
 - Don't set `tiler.enable` directly — enable a compositor and let it flip the shared switch.

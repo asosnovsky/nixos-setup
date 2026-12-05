@@ -60,16 +60,6 @@
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Nixarchy — Omarchy vendored for NixOS. Used only on fwbook, for the
-    # Omarchy shell package (no nixarchy modules; see hosts/fwbook/packages.nix).
-    nixarchy = {
-      url = "github:olafkfreund/nixarchy/v4.0.4-1";
-      inputs.nixpkgs.follows = "nixpkgs";
-      # home-manager is not used here; "" keeps it out of the lock.
-      inputs.home-manager.follows = "";
-      inputs.home-manager-stable.follows = "";
-      inputs.zen-browser.inputs.home-manager.follows = "";
-    };
     # Hermes
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
@@ -126,7 +116,6 @@
     , dms
     , dank-greeter
     , noctalia
-    , nixarchy
     , git-hooks
     , nix-index-database
     , agenix
@@ -200,7 +189,6 @@
                 dms
                 dank-greeter
                 noctalia
-                nixarchy
                 nix-index-database
                 hermes-agent
                 skygqts

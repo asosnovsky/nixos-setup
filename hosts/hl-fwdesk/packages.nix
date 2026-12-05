@@ -23,6 +23,8 @@
       unstablePkgs.goose-cli
       unstablePkgs.claude-agent-acp
       unstablePkgs.claude-code
+      unstablePkgs.opencode
+      command-code
       looprail.packages.${pkgs.stdenv.hostPlatform.system}.looprail
     ])
     ++ [ myPkgs.ds4-rocm ];

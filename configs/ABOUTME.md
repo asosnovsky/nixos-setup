@@ -7,7 +7,7 @@ scripts. This is how user-level config is managed here (no Home Manager).
 - New links are declared with `skyg.configLinks.links.<name>` (`source` under
   `configs/`, `target` under the home dir) — see
   `modules/nixos/common/config-links.nix`.
-- The desktop modules (hyprland, niri, noctalia, quickshell, omarchy) link
+- The desktop modules (hyprland, niri, noctalia, quickshell) link
   `~/.config/<type>` -> `configs/<hostName>/<type>` with the older
   `skygUtils.makeHyperlinkScriptToConfigs` helper and their own `configLink`
   options.
@@ -25,8 +25,7 @@ scripts. This is how user-level config is managed here (no Home Manager).
 | `fwbook/zsh/`        | Extra zsh functions for `fwbook`; linked to `~/.config/zsh` and sourced by `shared/zsh/zshrc`                                                         |
 | `fwbook/mimeapps.list` | Default apps for `fwbook`; linked read-only to `~/.config/mimeapps.list` (edit, then rebuild)                                                     |
 | `fwbook/niri/`       | Niri config for `fwbook`; linked to `~/.config/niri` by the `skyg.nixos.desktop.tiler.niri` module (mirrors the hyprland pattern)                     |
-| `fwbook/hypr/`       | Hyprland config for `fwbook` (scrolling layout; Omarchy/nixarchy shell — noctalia binds+rules parked in `conf/noctalia/`); linked to `~/.config/hypr` |
-| `fwbook/omarchy/`    | Omarchy (nixarchy) shell config for `fwbook` (`shell.json`, plugins, backgrounds); linked to `~/.config/omarchy` by `hosts/fwbook/packages.nix`       |
+| `fwbook/hypr/`       | Hyprland config for `fwbook` (scrolling layout; noctalia shell, binds+rules in `conf/noctalia/`); linked to `~/.config/hypr` |
 | `hl-fwdesk/hypr/`    | Hyprland config for `hl-fwdesk` (Steam console); **baked into the build** via `mountAsSource`, linked to `~/.config/hypr`                             |
 | `hl-pi1/hypr/`       | Hyprland config for `hl-pi1` (clock box); linked to `~/.config/hypr`                                                                                  |
 | `hl-fws1/hypr/`      | Hyprland config for `hl-fws1` (remote slim desktop); **baked into the build** via `mountAsSource`, linked to `~/.config/hypr`                         |
