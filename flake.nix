@@ -12,12 +12,10 @@
       url = "git+ssh://git@github.com/SkyG-Org/LoopRail.git";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    # Read-only host monitor (systemd, journal, Docker) over REST + MCP.
     skyg-linux-tracker = {
       url = "git+https://gitea.skyg.ca/ari/skyg-linux-tracker.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Headless Hyprland session streamed over a Unix socket.
     hhstream = {
       url = "git+ssh://gitea@gitea.app.internal:22/Hermenix/hyprland-headless-stream-plugin.git";
       inputs.nixpkgs.follows = "nixpkgs";
