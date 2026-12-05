@@ -29,7 +29,7 @@
 
 let
   pname = "delta-editor";
-  version = "0.29.1";
+  version = "0.31.2";
 
   apiUrl = "https://delta.dev/api/releases/nightly/${version}/asset?asset=delta&os=linux&arch=x86_64";
 
@@ -38,7 +38,7 @@ let
     inherit version;
 
     outputHashMode = "flat";
-    outputHash = "sha256-cZ7pv/l/nnMsyHlg1MjjbEcTVXaCl8xf3uxilTci3cg=";
+    outputHash = "sha256-mRJhauWS4xUEhqC0vlKnkvJeaUHTD8rt0Fdhq6kiCWE=";
 
     nativeBuildInputs = [ curl jq cacert ];
     SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";

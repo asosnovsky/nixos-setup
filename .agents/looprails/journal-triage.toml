@@ -1,7 +1,7 @@
 [metadata]
 name = "journal-triage"
 description = "Collect journald warnings, triage them with Claude Opus against this repo, and write an urgency-ranked report with fixes as repo changes."
-spec_version = "0.3.0"
+spec_version = "1.1.0"
 
 [config]
 enable_nix = true
@@ -19,15 +19,22 @@ llm = [
   },
 ]
 
+[agents.triage]
+lifetime = "step"
+
+[[agents.triage.llm]]
+command = ["claude-agent-acp"]
+model = "opus"
+
 [operator]
 agent = { name = "operator" }
 
 
 [inputs.static]
-since = { type = "string", description = "How far back to read the journal.", min_length = 1, default = "24 hours ago" }
-priority = { type = "enum", description = "Lowest log priority to include.", values = ["err", "warning", "notice"], default = "warning" }
-host = { type = "string", description = "Name of the host folder under hosts/ to trace issues to.", min_length = 1, default = "fwbook" }
-repo = { type = "string", description = "Path of the NixOS config repo.", min_length = 1, default = "/home/ari/nixos-setup" }
+since = { schema = { type = "string", minLength = 1 }, description = "How far back to read the journal.", default = "24 hours ago" }
+priority = { schema = { type = "string", enum = ["err", "warning", "notice"] }, description = "Lowest log priority to include.", default = "warning" }
+host = { schema = { type = "string", minLength = 1 }, description = "Name of the host folder under hosts/ to trace issues to.", default = "fwbook" }
+repo = { schema = { type = "string", minLength = 1 }, description = "Path of the NixOS config repo.", default = "/home/ari/nixos-setup" }
 
 [[step.collect]]
 kind = "shell"
@@ -36,23 +43,23 @@ cwd = "{{ inputs.repo }}"
 run = ["sh .agents/looprails/journal-triage/collect.sh {{ inputs.since }} {{ inputs.priority }}"]
 
 [step.collect.outputs]
-raw_log = { type = "string", description = "Path of the full raw journal log." }
-digest = { type = "string", description = "Path of the deduplicated digest." }
-lines = { type = "int", description = "Number of raw log lines." }
-unique = { type = "int", description = "Number of distinct messages." }
+raw_log = { schema = { type = "string" }, description = "Path of the full raw journal log." }
+digest = { schema = { type = "string" }, description = "Path of the deduplicated digest." }
+lines = { schema = { type = "integer" }, description = "Number of raw log lines." }
+unique = { schema = { type = "integer" }, description = "Number of distinct messages." }
 
 [[step.triage]]
 kind = "agent"
 description = "Has Opus triage the log against the repo and suggest fixes."
 needs = ["collect"]
-agent = { command = ["claude-agent-acp"], model = "opus" }
+agent = { name = "triage" }
 cwd = "{{ inputs.repo }}"
 brief = "journal-triage/triage.md"
 failover = "agent"
 
 [step.triage.outputs]
-summary = { type = "string", description = "Markdown report ranked by urgency.", min_length = 1 }
-issues = { type = "list", description = "The issues found, with urgency, fix and files.", items = { title = { type = "string" }, urgency = { type = "enum", values = ["critical", "high", "medium", "low", "noise"] }, fix = { type = "string" }, files = { type = "list" } } }
+summary = { schema = { type = "string", minLength = 1 }, description = "Markdown report ranked by urgency." }
+issues = { schema = { type = "array", items = { type = "object", required = ["title", "urgency", "fix", "files"], properties = { title = { type = "string" }, urgency = { type = "string", enum = ["critical", "high", "medium", "low", "noise"] }, fix = { type = "string" }, files = { type = "array" } } } }, description = "The issues found, with urgency, fix and files." }
 
 [[step.report]]
 kind = "shell"
@@ -64,4 +71,4 @@ run = [
 ]
 
 [step.report.outputs]
-report = { type = "string", description = "Path of the written report." }
+report = { schema = { type = "string" }, description = "Path of the written report." }

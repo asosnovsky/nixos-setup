@@ -85,7 +85,7 @@
     };
     # Hyprland
     hyprlauncher.url = "github:hyprwm/hyprlauncher";
-    hyprland.url = "github:hyprwm/Hyprland/v0.57.0";
+    hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
 
     # Secrets management
     agenix.url = "github:ryantm/agenix";

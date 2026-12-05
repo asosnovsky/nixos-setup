@@ -77,13 +77,13 @@ let
 in
 stdenv.mkDerivation {
   pname = "colibri" + lib.optionalString (backend == "rocm") "-rocm";
-  version = "2.2.0";
+  version = "2.3.0";
 
   src = fetchFromGitHub {
     owner = "JustVugg";
     repo = "colibri";
-    rev = "a43acf08831fcb0e536034aa37f35abdda4a522a"; # tag v1.5.0
-    hash = "sha256-KkMJAQrKC6+6lCY+1KQOX29k1g/AxCzEAISthtM7ec0=";
+    rev = "48fc8933a662bb1d6f30b3092fe2110c63517da1"; # tag v1.5.0
+    hash = "sha256-66Ut9ejoIko9LSlkfwtuKPhP5lzC23F0Dbck2KAlRyU=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

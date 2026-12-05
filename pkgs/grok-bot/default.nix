@@ -23,11 +23,11 @@ let
   inherit (stdenv.hostPlatform) system;
 
   pname = "grok-bot";
-  version = "1.3.0";
-  commitSha = "bfb372966cec77c6ec2750957965f2a2268da17d";
+  version = "1.7.0";
+  commitSha = "6a60430c0dc190e5160df6a7fc69e7d674205e1f";
   hashes = {
-    x86_64-linux = "sha256-h7BGtuQSbD60Zt9ZE1tZyO+7X58Q4N5Ujw1l7IrFVSg=";
-    aarch64-linux = "sha256-+RaKSmGCIBokl3wY9CdRzZZPja8wAokzPDfE8Lr0DtM=";
+    x86_64-linux = "sha256-TVCZ+JtdKgw6IghpxuhfbQrwk3c6hIIpoVN7UfIStTk=";
+    aarch64-linux = "sha256-VygxdklzDcK6pRdocrJ0Klr2G9s/Qlb9oUOMaFvkYJU=";
   };
 
   archTag = {
