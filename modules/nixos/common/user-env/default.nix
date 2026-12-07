@@ -16,5 +16,6 @@
     ./direnv.nix
     ./bat.nix
     ./gnupg.nix
+    ./agents.nix
   ];
 }

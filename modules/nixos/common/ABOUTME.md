@@ -14,7 +14,7 @@ common/
 ├── networking.nix   # skyg.core.hostName, NetworkManager, NFS server opt-in (skyg.nixos.common.networking.nfsServer, default false)
 ├── user.nix         # skyg.user.createSystemUser — creates the system user/groups + zsh shell
 ├── user-env/        # skyg.user.enable — shell and CLI setup for the user and root, one file per program:
-│                    #   packages, aliases, zsh, starship, nushell, git, neovim, tmux, zellij, direnv, bat, gnupg
+│                    #   packages, aliases, zsh, starship, nushell, git, neovim, tmux, zellij, direnv, bat, gnupg, agents
 ├── config-links.nix # skyg.configLinks — symlink files from configs/ into the home dir
 ├── hm-cleanup.nix   # TEMPORARY — removes links left by home-manager; delete once all hosts switched
 ├── fonts.nix        # System font packages + fontconfig defaults (Fira Code, Noto, …); skyg.nixos.common.fonts.minimal
@@ -50,6 +50,12 @@ common/
   and are linked through `skyg.configLinks`. The git name/email is also written to
   `~/.config/git/identity` (included by `git/config`), so gits that skip `/etc/gitconfig`
   still find it.
+- **`user-env/agents.nix`** keeps coding agent configs under `~/.config/`. It sets
+  `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `GROK_HOME` and `PI_CODING_AGENT_DIR` for every
+  login (not for systemd services like nbot/hermenix). Command Code has no such setting,
+  so `~/.commandcode` is a symlink to `~/.config/commandcode`. On each switch, an old
+  `~/.<tool>` folder (and `~/.claude.json`) is moved into `~/.config/` if the new path
+  does not exist yet. opencode, goose and herdr already use `~/.config`.
 - **`config-links.nix`** links each `skyg.configLinks.links.<name>` (`source` under
   `configs/`, `target` under the home dir) for `skyg.user.name`, at login and on every
   switch. By default the link points at a read-only store copy. Hosts with the repo
