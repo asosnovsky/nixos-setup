@@ -5,6 +5,16 @@ let
 
   enabledPools = lib.filterAttrs (_: pool: pool.enable) cfg.pools;
 
+  # Go caches built programs, and they point at the glibc they were linked
+  # with. After GC deletes that glibc they fail to start, so clear the build
+  # cache whenever GC runs.
+  clearGoBuildCaches = pkgs.writeShellScript "clear-github-runner-go-build-caches" ''
+    for dir in ${lib.escapeShellArgs (lib.mapAttrsToList (_: pool: "${pool.cacheDir}/build") enabledPools)}; do
+      [ -d "$dir" ] && ${pkgs.findutils}/bin/find "$dir" -mindepth 1 -delete
+    done
+    exit 0
+  '';
+
   poolType = lib.types.submodule ({ name, ... }: {
     options = {
       enable = lib.mkEnableOption "this GitHub runner pool";
@@ -152,7 +162,7 @@ in
         ])
       (lib.attrNames enabledPools);
 
-    systemd.services = lib.mkMerge (lib.mapAttrsToList
+    systemd.services = lib.mkMerge ((lib.mapAttrsToList
       (name: pool:
         lib.genAttrs
           (map (i: "container@${name}-runner-${toString i}") (lib.range 1 pool.count))
@@ -164,7 +174,14 @@ in
             };
           })
       )
-      enabledPools);
+      enabledPools) ++ [
+      (lib.mkIf config.programs.nh.clean.enable {
+        nh-clean.serviceConfig.ExecStartPost = [ "${clearGoBuildCaches}" ];
+      })
+      (lib.mkIf config.nix.gc.automatic {
+        nix-gc.serviceConfig.ExecStartPost = [ "${clearGoBuildCaches}" ];
+      })
+    ]);
 
     containers = lib.listToAttrs (lib.concatMap
       (name:

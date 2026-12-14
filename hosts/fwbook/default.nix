@@ -11,6 +11,7 @@
     ./hardware.nix
     ./systemd.nix
     ./config-links.nix
+    ./obs-studio.nix
   ];
 
   skyg = {

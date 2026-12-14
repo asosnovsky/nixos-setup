@@ -13,7 +13,9 @@ server/
 
 ├── timers.nix     # skyg.server.timers — generic attrset → systemd timer+oneshot service
 ├── github-runners.nix # skyg.nixos.server.githubRunners — one or more self-hosted
-│                  #   GitHub runner pools, each in its own containers + cache dir
+│                  #   GitHub runner pools, each in its own containers + cache dir.
+│                  #   The Go build cache is cleared after each GC (nh-clean / nix-gc):
+│                  #   cached programs point at glibc paths GC may delete.
 ├── acme/          # skyg.server.acme — Let's Encrypt certs via DNS-01 (lego), no internet exposure
 ├── arrs/          # *arr media-automation stack (prowlarr/sonarr/radarr) + postgres
 ├── dns/           # Local DNS resolver, certbot, local CA

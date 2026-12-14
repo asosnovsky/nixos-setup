@@ -47,7 +47,6 @@ in
       tesseract
 
       # Media & creative
-      obs-studio
       davinci-resolve-wrapped
       shotcut
       ffmpeg

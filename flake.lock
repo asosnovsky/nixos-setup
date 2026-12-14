@@ -1597,11 +1597,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796662050,
-        "narHash": "sha256-vBkRvgLY2hjCIDUalS+4dVFzi/aGTtiHXL+zCvn00lY=",
+        "lastModified": 1797199042,
+        "narHash": "sha256-0U2D6dtfjcXnqejmJzOjzE9e88fMTPkECIfJekld5CM=",
         "ref": "refs/heads/main",
-        "rev": "a2006a2e6a86ae122f754b8f1c1471655c83fb5f",
-        "revCount": 2079,
+        "rev": "3f77e732dd382a3fc5a3f8bfc4c2a4b5293fed4a",
+        "revCount": 2582,
         "type": "git",
         "url": "ssh://git@github.com/SkyG-Org/LoopRail.git"
       },
@@ -1615,16 +1615,16 @@
         "nixpkgs": "nixpkgs_11"
       },
       "locked": {
-        "lastModified": 1796344935,
-        "narHash": "sha256-z9bdoM0EsFxI899yXp2cmCbQ4nbuhYjQJw4Y5cwVGS8=",
+        "lastModified": 1796931003,
+        "narHash": "sha256-1wujXMfYS+mEtttJj7XXCu7SSwVRuA8tgCcYI54S0UI=",
         "ref": "refs/heads/main",
-        "rev": "50e9b2aa29016bf9ac5980c78c4df11afb4caa6e",
-        "revCount": 1353,
+        "rev": "80887295bc35a9c79113fea17f7682141b914952",
+        "revCount": 2348,
         "type": "git",
         "url": "https://github.com/SkyG-Org/Looprail.git"
       },
       "original": {
-        "rev": "50e9b2aa29016bf9ac5980c78c4df11afb4caa6e",
+        "rev": "80887295bc35a9c79113fea17f7682141b914952",
         "type": "git",
         "url": "https://github.com/SkyG-Org/Looprail.git"
       }
@@ -1653,11 +1653,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796494875,
-        "narHash": "sha256-hrr7+mByDbOnkEXeJJXbsjWdnnS3454k/MFn9KP10Yc=",
+        "lastModified": 1797178379,
+        "narHash": "sha256-BCfCttVEs17IqdS87n3xu8wDJ5pD9k1z3tJmYKD7J1c=",
         "ref": "refs/heads/main",
-        "rev": "1fd5da8f287aa1cd9732f4b28d7241c1743bbe86",
-        "revCount": 1741,
+        "rev": "24eed335f7c6a14440a6eb6777b2a941fbdc5a8c",
+        "revCount": 1748,
         "type": "git",
         "url": "ssh://git@github.com/SkyG-Org/nBot.git"
       },
@@ -2003,12 +2003,12 @@
     },
     "nixpkgs_11": {
       "locked": {
-        "lastModified": 1794537146,
-        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
-        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
-        "revCount": 1119549,
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "revCount": 1133805,
         "type": "tarball",
-        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1119549%2Brev-d5cc6833999746cffdfe0598f7bc801a57b887a9/01a1de0c-832c-7c20-8d39-1fe64a0165e2/source.tar.gz"
+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1133805%2Brev-c555305170f8bdcc9d420912c04cdf3d6d61d08c/01a23573-2b50-7ea0-a82e-dfd6fbc28342/source.tar.gz"
       },
       "original": {
         "type": "tarball",
