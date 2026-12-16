@@ -44,14 +44,14 @@ in
 
     services.journald = {
       storage = "persistent";
-      extraConfig = lib.mkBefore ''
-        SystemMaxUse=500M
-        SystemMaxFileSize=50M
-        RuntimeMaxUse=100M
-        RuntimeMaxFileSize=10M
-        MaxRetentionSec=30day
-        MaxFileSec=7day
-      '';
+      settings.Journal = {
+        SystemMaxUse = lib.mkDefault "500M";
+        SystemMaxFileSize = lib.mkDefault "50M";
+        RuntimeMaxUse = lib.mkDefault "100M";
+        RuntimeMaxFileSize = lib.mkDefault "10M";
+        MaxRetentionSec = lib.mkDefault "30day";
+        MaxFileSec = lib.mkDefault "7day";
+      };
     };
 
     systemd.settings.Manager = lib.mkIf cfg.watchdogEnabled {

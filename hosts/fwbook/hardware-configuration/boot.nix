@@ -38,7 +38,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.tmp.useTmpfs = true;
   boot.consoleLogLevel = 3;
-  boot.initrd.verbose = false;
   boot.extraModprobeConfig = ''
     options snd_hda_intel power_save=0
   '';

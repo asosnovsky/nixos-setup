@@ -22,11 +22,12 @@ tiler/
 - Enabling either `niri` or `hyprland` sets `skyg.nixos.desktop.tiler.enable = true`, which
   pulls in the shared substrate. You normally enable only the compositor option.
 - Both compositors can be enabled at once (pick the session at the greeter).
-- The shared substrate configures **gnome-keyring as the SSH agent** (so
-  `programs.ssh.startAgent = false`), enables polkit, and installs only the always-needed
-  plumbing (xwayland-satellite, libnotify, qtwebsockets, libsecret). The control apps
-  (pavucontrol, playerctl, brightnessctl, blueman), GNOME apps (nautilus, gnome-calendar,
-  seahorse, gcr), and media/capture apps (wf-recorder, mpv, mpvpaper) are opt-in via
+- The shared substrate enables gnome-keyring for the secret service and uses the
+  OpenSSH agent (`programs.ssh.startAgent = true`, `services.gnome.gcr-ssh-agent.enable = false`).
+  It also enables polkit and installs the always-needed plumbing (xwayland-satellite,
+  libnotify, qtwebsockets, libsecret). The control apps (pavucontrol, playerctl,
+  brightnessctl, blueman), GNOME apps (nautilus, gnome-calendar, seahorse, gcr_4), and
+  media/capture apps (wf-recorder, mpv, mpvpaper) are opt-in via
   `apps.*` so slim hosts (e.g. hl-pi1) don't pull them in.
 - `background` is an independent opt-in for swww + waypaper wallpaper management.
 
@@ -35,7 +36,7 @@ tiler/
 ```
 skyg.nixos.desktop.tiler.enable                  → default.nix (usually set indirectly)
 skyg.nixos.desktop.tiler.apps.control.enable     → default.nix (pavucontrol, playerctl, brightnessctl, blueman)
-skyg.nixos.desktop.tiler.apps.gnome.enable       → default.nix (nautilus, gnome-calendar, seahorse, gcr)
+skyg.nixos.desktop.tiler.apps.gnome.enable       → default.nix (nautilus, gnome-calendar, seahorse, gcr_4)
 skyg.nixos.desktop.tiler.apps.media.enable       → default.nix (wf-recorder, mpv, mpvpaper)
 skyg.nixos.desktop.tiler.niri.enable
 skyg.nixos.desktop.tiler.niri.configLink.enable      # symlink ~/.config/niri -> configs/<name>/niri

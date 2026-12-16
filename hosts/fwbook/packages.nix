@@ -64,7 +64,6 @@ in
 
       # Office
       onlyoffice-desktopeditors
-      darling-dmg
       piper-tts
 
       # Wine
@@ -76,7 +75,6 @@ in
       postgresql
       google-cloud-sdk
       gdk
-      awscli
       openfortivpn
       openfortivpn-webview
       openfortivpn-webview-qt

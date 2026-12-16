@@ -12,7 +12,7 @@ hardware/
 ├── default.nix         # imports + fwupd + enableAllFirmware
 ├── amdgpu.nix          # skyg.nixos.common.hardware.amdgpu — amdgpu driver + ROCm ICD
 ├── nvidia.nix          # skyg.nixos.common.hardware.nvidia — driver + container toolkit
-├── pipewire.nix        # skyg.nixos.common.hardware.pipewire — full PipeWire stack (ALSA/JACK/pulse + rtkit)
+├── pipewire.nix        # skyg.nixos.common.hardware.pipewire — full PipeWire stack (ALSA/Pulse + rtkit)
 ├── bluetooth.nix       # skyg.nixos.common.hardware.bluetooth — BR/EDR-only bluetooth
 ├── fan2go.nix          # skyg.nixos.common.hardware.fan2go — fan2go curve-based fan control
 ├── fancontrol.nix      # skyg.nixos.common.hardware.fancontrol — lm_sensors fancontrol

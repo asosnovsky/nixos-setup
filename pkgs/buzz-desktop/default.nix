@@ -30,7 +30,7 @@ let
     hash = "sha256-AAZc110TQPDucGamgOUgimlXw4mjquzBgvTwc6oWzZo=";
   };
 
-  extracted = appimageTools.extractType2 {
+  extracted = appimageTools.extract {
     inherit pname version src;
   };
 

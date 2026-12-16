@@ -12,11 +12,10 @@
   ];
 
   # Keep logs on disk and flush often, so the last seconds before a crash survive.
-  services.journald.extraConfig = ''
-    Storage=persistent
-    SystemMaxUse=2G
-    SyncIntervalSec=5s
-  '';
+  services.journald.settings.Journal = {
+    SystemMaxUse = "2G";
+    SyncIntervalSec = "5s";
+  };
 
   # Reboot 10 s after a kernel panic instead of hanging.
   boot.kernel.sysctl."kernel.panic" = 10;

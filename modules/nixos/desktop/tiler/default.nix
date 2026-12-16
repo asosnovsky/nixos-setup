@@ -23,7 +23,7 @@ in
           enable = lib.mkEnableOption "control apps (pavucontrol, playerctl, brightnessctl, blueman)";
         };
         gnome = {
-          enable = lib.mkEnableOption "GNOME apps (nautilus, gnome-calendar, seahorse, gcr)";
+          enable = lib.mkEnableOption "GNOME apps (nautilus, gnome-calendar, seahorse, gcr_4)";
         };
         media = {
           enable = lib.mkEnableOption "media/capture apps (wf-recorder, mpv, mpvpaper)";
@@ -77,7 +77,7 @@ in
         gnome-calendar
         nautilus
         seahorse
-        gcr
+        gcr_4
       ])
       ++ (lib.optionals cfg.apps.media.enable [
         # Screen capture / video wallpaper
