@@ -7,7 +7,7 @@
     ./hermenix.nix
     ./wyoming.nix
     ./steam.nix
-    ./buildbot.nix
+    # ./buildbot.nix
     ./linux-tracker.nix
     ./nbot.nix
   ];

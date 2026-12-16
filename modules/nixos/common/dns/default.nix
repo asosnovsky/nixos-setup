@@ -43,8 +43,8 @@ in
     };
 
     services.journald = {
-      storage = "persistent";
       settings.Journal = {
+        Storage = "persistent";
         SystemMaxUse = lib.mkDefault "500M";
         SystemMaxFileSize = lib.mkDefault "50M";
         RuntimeMaxUse = lib.mkDefault "100M";
