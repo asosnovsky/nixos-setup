@@ -35,8 +35,10 @@ skyg.server.acme = {
 
 Certs land in `/var/lib/acme/<domain>/` (`fullchain.pem`, `key.pem`, …),
 renewed automatically by the `acme-<domain>.service` timer; hooks run after
-each renewal. The secret contains one line: `CLOUDFLARE_DNS_API_TOKEN=<token>`
-(token scope: Zone → DNS → Edit, restricted to the one zone).
+each renewal. The secret contains `CLOUDFLARE_DNS_API_TOKEN=<token>`
+(token scope: Zone → Zone → Read + Zone → DNS → Edit, on every zone it issues for).
+In this repo `secrets/cloudflare-dns.age` also has a `CLOUDFLARE_API_TOKEN=<token>`
+line (same token) for cloudflare-ddns on hl-minipc1; lego ignores it.
 
 ## ⚠ Cloudflare zone lives elsewhere (for now)
 

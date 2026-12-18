@@ -44,9 +44,6 @@ in
   # Cloudflare DNS API token for ACME DNS-01 (skyg.server.acme)
   "secrets/cloudflare-dns.age".publicKeys = [ ari minipc1 minipc3 ];
 
-  # Cloudflare DNS API token for ddclient dynamic DNS (hl-minipc1)
-  "secrets/cloudflare-ddclient.age".publicKeys = [ ari minipc1 ];
-
   # stack compose definition — minipc2
   "secrets/stack1.age".publicKeys = [ ari minipc2 hermenix ];
   "secrets/stack2.age".publicKeys = [ ari minipc2 hermenix ];

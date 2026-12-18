@@ -14,6 +14,7 @@ let
   looprailTelemetryKey = "70c685d238cc9ec7229e557a8de7b0d25527b1a402805251";
   certDomain = "home.sosnovsky.ca";
   giteaCertDomain = "gitea.skyg.ca";
+  looprailsCertDomain = "looprails.io";
   # k8s Traefik ingress — fallback for hosts caddy doesn't handle itself.
   k8sIngress = "10.0.100.1";
 in
@@ -52,6 +53,8 @@ in
         "/var/lib/acme/${certDomain}/key.pem:/etc/caddy/tls/key.pem:ro"
         "/var/lib/acme/${giteaCertDomain}/fullchain.pem:/etc/caddy/tls/gitea/fullchain.pem:ro"
         "/var/lib/acme/${giteaCertDomain}/key.pem:/etc/caddy/tls/gitea/key.pem:ro"
+        "/var/lib/acme/${looprailsCertDomain}/fullchain.pem:/etc/caddy/tls/looprails/fullchain.pem:ro"
+        "/var/lib/acme/${looprailsCertDomain}/key.pem:/etc/caddy/tls/looprails/key.pem:ro"
         "${./robots.txt}:/srv/static/robots.txt:ro"
       ];
     };

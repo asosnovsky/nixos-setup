@@ -125,6 +125,16 @@ in
             "immich.home.sosnovsky.ca"
             "gitea.skyg.ca"
             "looprails.skyg.ca"
+            "looprails.io"
+            "www.looprails.io"
+            "looprails.net"
+            "www.looprails.net"
+            "looprails.org"
+            "www.looprails.org"
+            "looprails.app"
+            "www.looprails.app"
+            "looprails.ca"
+            "www.looprails.ca"
             "umami.home.sosnovsky.ca"
           ];
         };

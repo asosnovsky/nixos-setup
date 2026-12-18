@@ -15,5 +15,21 @@
       postRun = "${pkgs.docker}/bin/docker restart caddy-caddy-1";
       orderBefore = [ "container-services-caddy" ];
     };
+    # looprails.io plus the domains that redirect to it.
+    certs."looprails.io" = {
+      extraDomains = [
+        "www.looprails.io"
+        "looprails.net"
+        "www.looprails.net"
+        "looprails.org"
+        "www.looprails.org"
+        "looprails.app"
+        "www.looprails.app"
+        "looprails.ca"
+        "www.looprails.ca"
+      ];
+      postRun = "${pkgs.docker}/bin/docker restart caddy-caddy-1";
+      orderBefore = [ "container-services-caddy" ];
+    };
   };
 }

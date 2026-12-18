@@ -64,10 +64,8 @@ gitea.skyg.ca {
   reverse_proxy {$GITEA_IP}:80
 }
 
-looprails.skyg.ca {
-  tls /etc/caddy/tls/gitea/fullchain.pem /etc/caddy/tls/gitea/key.pem
-
-  # Telemetry: only looprail's own requests reach Umami.
+# LoopRail telemetry: only looprail's own requests reach Umami.
+(looprail_telemetry) {
   @telemetry {
     method POST
     path /t/v1
@@ -98,6 +96,12 @@ looprails.skyg.ca {
   handle /t/* {
     respond 404
   }
+}
+
+# looprails.io: the official LoopRail site.
+looprails.io {
+  tls /etc/caddy/tls/looprails/fullchain.pem /etc/caddy/tls/looprails/key.pem
+  import looprail_telemetry
 
   handle /robots.txt {
     root * /srv/static
@@ -112,6 +116,26 @@ looprails.skyg.ca {
     request_header -If-None-Match
     redir /looprail.html / permanent
     file_server
+  }
+}
+
+# Other LoopRail domains: send to looprails.io.
+www.looprails.io,
+looprails.net, www.looprails.net,
+looprails.org, www.looprails.org,
+looprails.app, www.looprails.app,
+looprails.ca, www.looprails.ca {
+  tls /etc/caddy/tls/looprails/fullchain.pem /etc/caddy/tls/looprails/key.pem
+  redir https://looprails.io{uri} permanent
+}
+
+# Old name: keeps telemetry (released binaries post here), the rest moves.
+looprails.skyg.ca {
+  tls /etc/caddy/tls/gitea/fullchain.pem /etc/caddy/tls/gitea/key.pem
+  import looprail_telemetry
+
+  handle {
+    redir https://looprails.io{uri} permanent
   }
 }
 

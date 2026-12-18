@@ -19,7 +19,6 @@ Age-encrypted secret files managed with [agenix](https://github.com/ryantm/ageni
 | `buildbot-gitea-token.age`             | Gitea access token for buildbot (minipc3)                                                  |
 | `buildbot-gitea-webhook-secret.age`    | Gitea webhook secret for buildbot (minipc3)                                                |
 | `buildbot-gitea-oauth-secret.age`      | Gitea OAuth2 client secret for buildbot (minipc3)                                          |
-| `cloudflare-ddclient.age`              | Cloudflare DNS API token for ddclient (minipc1)                                            |
 | `linux-tracker-peer-<host>.age`        | `consolidator-fwdesk` tracker token per peer (minipc1/2/3, bigbox1/2, terra1); fwdesk only |
 
 The authoritative list of names + authorized keys is `secrets.nix` in the repo root.
