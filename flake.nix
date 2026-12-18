@@ -413,6 +413,7 @@
             hostName = "hl-terra1";
             configuration = [
               ./hosts/hl-terra1
+              ./hosts/hl-terra1/hardware.nix
             ];
           };
           iso = lib.makeIso {

@@ -71,6 +71,6 @@ export def wait-for-host [target: string, want_online: bool, timeout: int] {
 # Send a desktop notification if notify-send is available; never fail the caller.
 export def notify [title: string, body: string] {
     try {
-        ^notify-send $title $body
-    } catch { }
+        ^notify-send $title $body err> /dev/null
+    } catch { null }
 }

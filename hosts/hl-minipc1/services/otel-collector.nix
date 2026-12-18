@@ -22,12 +22,9 @@ in
       processors.batch.timeout = "5s";
 
       exporters = {
-        # Pull endpoint. Resource attributes (host.name, service.name) only
-        # become labels when conversion is enabled — off by default, which
-        # would leave every host's series with an identical label set.
         prometheus = {
           endpoint = "127.0.0.1:${toString ports.metrics}";
-          resource_to_telemetry_conversion.enabled = true;
+          resource_constant_labels.included = [ "*" ];
         };
         # The contrib `loki` exporter was removed upstream; Loki ingests
         # OTLP/HTTP natively at /otlp instead.

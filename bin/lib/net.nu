@@ -98,8 +98,8 @@ def pick-server [] {
     }
 
     print $"Saved server ($saved.id): ($saved.rest)"
-    let ans = (input "Change server? [y/N] " | str trim | str downcase)
-    if $ans not-in ["y" "yes"] { return $saved.id }
+    let answer = (input "Change server? [y/N] " | str trim | str lowercase)
+    if $answer not-in ["y" "yes"] { return $saved.id }
 
     print "Listing speedtest servers..."
     let servers = (list-servers)

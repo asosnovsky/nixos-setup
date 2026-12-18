@@ -18,12 +18,25 @@ export def "skyg remote" [
     }
     $"Using [(ansi green_bold)($profile)(ansi reset)]" | print
     $"($cmd) on ($target_host) with ($profile)" | print
-    mut runcmd = $"nh os ($cmd) --no-nom --target-host ($target_host) --ask .#($profile)"
+    mut runcmd = $"nh os ($cmd) --target-host ($target_host) --ask .#($profile)"
     if $build_host != "" {
         $runcmd = $"($runcmd) --build-host ($build_host).lab.internal"
     }
     $runcmd | print
-    bash -c $runcmd
+    if $cmd in [build boot switch] {
+        let details = if $build_host == "" { $profile } else { $"($profile) via ($build_host)" }
+        notify $"Starting ($cmd) for ($target)" $details
+        try {
+            bash -c $runcmd
+        } catch {|err|
+            let reason = if $err.exit_code? != null { $"Exit code ($err.exit_code)" } else { $err.msg }
+            notify $"($cmd) failed for ($target)" $reason
+            $err.raw
+        }
+        notify $"($cmd) finished for ($target)" $details
+    } else {
+        bash -c $runcmd
+    }
 }
 
 # Fresh-install a remote machine via nixos-anywhere, using its disko config.
@@ -140,7 +153,7 @@ Starting parallel boots (concurrency: 2)..."
         let boot_results = ($online_hosts | par-each --threads 1 { |host|
             let target_host = $"root@($host).lab.internal"
             let profile = $"hl-($host)"
-            let runcmd = $"nh os boot --no-nom --target-host ($target_host) .#($profile)"
+            let runcmd = $"nh os boot --target-host ($target_host) .#($profile)"
             print $runcmd
             let ok = (try {
                 bash -c $runcmd
@@ -239,6 +252,7 @@ export def "skyg remote reboot-pending" [] {
 
     let all_hosts = remote_targets | where {|h| $h != $current_host }
     print $"Checking ($all_hosts | length) remotes for pending reboots..."
+    notify "Checking for pending reboots" $"Scanning ($all_hosts | length) remote hosts"
 
     # Phase 1: find hosts that are online and pending a reboot
     mut pending = []
@@ -277,6 +291,7 @@ export def "skyg remote reboot-pending" [] {
     if ($pending | length) == 0 {
         print ""
         print "No remotes are pending a reboot."
+        notify "No pending reboots found" $"Offline: ($offline | length)"
         return
     }
 
@@ -287,16 +302,19 @@ export def "skyg remote reboot-pending" [] {
         print $"  - ($host)"
     }
     print ""
-    let confirm = (input $"Reboot these ($pending | length) host\(s\)? [y/N]: " | str trim | str downcase)
+    notify "Confirm reboots in terminal" $"Pending: ($pending | str join ', ')"
+    let confirm = (input $"Reboot these ($pending | length) host\(s\)? [y/N]: " | str trim | str lowercase)
     if not ($confirm in ["y" "yes"]) {
         print "Aborted — no hosts were rebooted."
+        notify "Reboots cancelled" $"Pending: ($pending | length). Offline: ($offline | length)"
         return
     }
 
     # Phase 3: reboot each pending host one at a time, waiting for it to come back
     mut rebooted = []
     mut failed = []
-    for host in $pending {
+    for entry in ($pending | enumerate) {
+        let host = $entry.item
         let target = $"root@($host).lab.internal"
         print $"\n=== Rebooting ($host) ==="
 
@@ -307,6 +325,7 @@ export def "skyg remote reboot-pending" [] {
 
         let runcmd = $"ssh -o BatchMode=yes -o ConnectTimeout=5 ($target) 'systemctl reboot'"
         print $runcmd
+        notify $"Requesting reboot for ($host)" $"Host ($entry.index + 1) of ($pending | length)"
         # The SSH connection drops as the host shuts down, so a non-zero exit is
         # expected here and does not mean the reboot failed.
         try {
@@ -372,6 +391,7 @@ Up to date: ($up_to_date | length) - ($up_to_date | str join ', ')
 "
 
     $report | save -f $report_file
+    notify "Remote reboot run finished" $"Rebooted: ($rebooted | length). Failed: ($failed | length). Offline: ($offline | length)\n($report_file)"
     print $"
 Report written to ($report_file)"
     print $report
