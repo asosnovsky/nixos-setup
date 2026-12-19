@@ -1,9 +1,9 @@
 {
   inputs = {
     # my apps
-    skygqts.url = "git+ssh://gitea@gitea.app.internal:22/ari/skygqts.git";
+    skygqts.url = "git+ssh://git@gitea.skyg.ca:ari/hyprland-headless-stream-plugin.git/ari/skygqts.git";
     skygqts.inputs.nixpkgs.follows = "nixpkgs";
-    hermenix.url = "git+ssh://gitea@gitea.app.internal:22/ari/hermenix.git";
+    hermenix.url = "git+ssh://git@gitea.skyg.ca:ari/hyprland-headless-stream-plugin.git/ari/hermenix.git";
     nbot = {
       url = "git+ssh://git@github.com/SkyG-Org/nBot.git";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hhstream = {
-      url = "git+ssh://gitea@gitea.app.internal:22/Hermenix/hyprland-headless-stream-plugin.git";
+      url = "git+ssh://git@gitea.skyg.ca:ari/hyprland-headless-stream-plugin.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Hardware
