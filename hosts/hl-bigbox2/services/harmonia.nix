@@ -1,4 +1,4 @@
-{ config, lib, pkgs, skyg-secrets, ... }:
+{ config, lib, skyg-secrets, ... }:
 let
   ports = {
     harmonia = 5000;
@@ -7,9 +7,6 @@ let
   appNetwork = config.skyg.internalNetworkingMap.appNetwork;
   prefix = lib.last (lib.splitString "/" appNetwork.subnet);
   lanIf = config.skyg.nixos.common.containers.networks.ipvlanLab.parent;
-  addCacheIp = pkgs.writeShellScript "nix-cache-ip" ''
-    ${pkgs.iproute2}/bin/ip addr replace ${app.ip}/${prefix} dev ${lanIf}
-  '';
 in
 {
   age.secrets.nix-cache-key.file = skyg-secrets.nix-cache-key;
@@ -24,26 +21,20 @@ in
     };
   };
 
-  systemd.services.nix-cache-ip = {
-    description = "Add the Nix cache LAN address";
-    wantedBy = [ "multi-user.target" ];
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = addCacheIp;
+  networking.networkmanager.ensureProfiles.profiles.lan = {
+    connection = {
+      id = "lan";
+      type = "ethernet";
+      interface-name = lanIf;
+      autoconnect = true;
+      autoconnect-priority = 100;
     };
+    ipv4 = {
+      method = "auto";
+      address1 = "${app.ip}/${prefix}";
+    };
+    ipv6.method = "auto";
   };
-  # ...and again whenever NetworkManager brings the link back up.
-  networking.networkmanager.dispatcherScripts = [{
-    type = "basic";
-    source = pkgs.writeShellScript "nix-cache-ip-hook" ''
-      if [ "$1" = "${lanIf}" ] && [ "$2" = "up" ]; then
-        ${addCacheIp}
-      fi
-    '';
-  }];
 
   networking.firewall.allowedTCPPorts = [ ports.harmonia ];
 }
