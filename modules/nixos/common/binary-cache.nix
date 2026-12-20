@@ -10,7 +10,7 @@ let
   queue = "${state}/queue";
   retry = "${state}/retry";
 
-  # nix-serve on bigbox2 only serves its own store and can't take uploads, so
+  # harmonia on bigbox2 only serves its own store and can't take uploads, so
   # pushes go over ssh-ng into that store, as the host's root key.
   sshOpts = "-i /etc/ssh/ssh_host_ed25519_key -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=10";
 
@@ -119,7 +119,7 @@ in
         enable = true;
         write = true;
         protocol = "ssh-ng";
-        # Pushed paths aren't signed; nix-serve signs them with this host's key
+        # Pushed paths aren't signed; harmonia signs them with this host's key
         # when it serves them.
         trusted = true;
         keys = map (h: lab.hosts.${h}.hostKey) recv.pushers;

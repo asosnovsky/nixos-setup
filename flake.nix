@@ -1,9 +1,9 @@
 {
   inputs = {
     # my apps
-    skygqts.url = "git+ssh://git@gitea.skyg.ca:ari/hyprland-headless-stream-plugin.git/ari/skygqts.git";
+    skygqts.url = "git+ssh://git@gitea.skyg.ca/ari/skygqts.git";
     skygqts.inputs.nixpkgs.follows = "nixpkgs";
-    hermenix.url = "git+ssh://git@gitea.skyg.ca:ari/hyprland-headless-stream-plugin.git/ari/hermenix.git";
+    hermenix.url = "git+ssh://git@gitea.skyg.ca/ari/hermenix.git";
     nbot = {
       url = "git+ssh://git@github.com/SkyG-Org/nBot.git";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hhstream = {
-      url = "git+ssh://git@gitea.skyg.ca:ari/hyprland-headless-stream-plugin.git";
+      url = "git+ssh://git@gitea.skyg.ca/ari/hyprland-headless-stream-plugin.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Hardware
@@ -156,6 +156,7 @@
                 buildbot-gitea-webhook-secret = ./secrets/buildbot-gitea-webhook-secret.age;
                 buildbot-gitea-oauth-secret = ./secrets/buildbot-gitea-oauth-secret.age;
                 immich-shared = ./secrets/immich-shared.age;
+                nix-cache-key = ./secrets/nix-cache-key.age;
                 grafana-secret-key = ./secrets/grafana-secret-key.age;
                 umami-app-secret = ./secrets/umami-app-secret.age;
                 linux-tracker-peer-minipc1 = ./secrets/linux-tracker-peer-minipc1.age;
@@ -378,6 +379,8 @@
             hostName = "hl-minipc1";
             configuration = [
               ./hosts/hl-minipc1
+              ./hosts/hl-minipc1.disko.nix
+              disko.nixosModules.disko
             ];
           };
           hl-minipc2 = lib.makeNixOs {

@@ -81,7 +81,7 @@ common/
   the VM reach port 22 on `10.0.10.0/24`. Hosts running nbot also let their own containers
   reach port 22 and accept them from private IPs outside the LAN. Their IPs are random, so
   they can't be listed. Resources are capped (1G memory, 1 CPU, 256 tasks). The Nix daemon
-  is left open on purpose: an allow-list would break nix-serve/buildbot.
+  is left open on purpose: an allow-list would break harmonia/buildbot.
   The private key (base64) is `DIAGNIX_KEY` in the `nbot-goose` secret; fwdesk passes it to
   every container via `agent_env`.
   `hosts.nix` also holds each host's address and host key; the agent pins those keys.

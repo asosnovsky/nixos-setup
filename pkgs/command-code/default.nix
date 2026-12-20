@@ -15,11 +15,11 @@
 
 buildNpmPackage rec {
   pname = "command-code";
-  version = "1.96.1";
+  version = "1.100.1";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/command-code/-/command-code-${version}.tgz";
-    hash = "sha512-tZ9ylDyXNzcVOKZwcAVEE2FOgkDF3GPagWNHttk0HzV5pnsXymC7TwilZ8WB5bpnnxCULhjNBaiGsaaNX/tjeA==";
+    hash = "sha512-dlVKpkppFIQqGQvJslAb/9QIBBfhbL8Jq+6Qt783uq/8aJ6gk0rNt2WMtBQmkRjbQku5qLyQhiDghUuhhxh7FQ==";
   };
 
   postPatch = ''
@@ -27,7 +27,7 @@ buildNpmPackage rec {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-QXmiU6UBeF2OxYCihfy2T7I76PSQKJrbF0tg292lsDo=";
+  npmDepsHash = lib.fakeHash;
 
   dontNpmBuild = true;
 

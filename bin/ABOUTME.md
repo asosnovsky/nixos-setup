@@ -61,6 +61,10 @@ bin/
 | `skyg render html-tpl <file>`         | Render a Gitea `.tmpl` and serve it on `127.0.0.1` for preview. Foreground — Ctrl+C to stop. `<file>` tab-completes from `**/*.tmpl`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `skytop`                              | Top processes by CPU, then by RAM. Columns: pid, name, cpu, mem, parent (`ppid name`), command. `-n` sets the row count (default 15). `--full` keeps the whole command line. Installed on every NixOS host by `modules/nixos/common/core.nix`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
+After a successful `skyg remote switch`, `boot` or `boot-all`, the deployed system's closure is
+copied to the bigbox2 cache and rooted there (`cache-closure` in `lib/remote.utils.nu`, newest 2
+per host). A failed push only warns.
+
 ## Agent Note
 
 > **Never invoke `skyg` commands that trigger builds or switches.**

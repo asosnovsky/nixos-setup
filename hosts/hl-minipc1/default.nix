@@ -1,7 +1,6 @@
 { config, pkgs, skyg-secrets, ... }:
 let
   ports = {
-    nixServe = 5000;
     dockerRegistry = 5001;
     postgresIU = 7491;
     ssh = 22;
@@ -15,7 +14,6 @@ let
     httpPort = 3000;
   };
   openPorts = [
-    ports.nixServe
     ports.dockerRegistry
     gitea.sshPort
     gitea.httpPort
@@ -32,7 +30,7 @@ in
 {
   imports = [
     ./services
-    ./hardware-configuration
+    ./hardware-configuration/boot.nix
   ];
 
   skyg.user.enable = true;

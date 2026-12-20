@@ -28,9 +28,8 @@ in
         allowPlainHttp = true;
       });
     };
-    # OTLP out to the collector on minipc1.
     settings.otel = {
-      enabled = true;
+      enabled = false;
       endpoint = "http://minipc1.lab.internal:4317";
       protocol = "grpc";
       export_logs = true;

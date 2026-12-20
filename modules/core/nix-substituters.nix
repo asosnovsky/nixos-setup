@@ -22,8 +22,7 @@ in
 
   config = {
     nix.settings.substituters = [
-      "http://minipc1.lab.internal:5000"
-      "http://bigbox2.lab.internal:5000"
+      "http://nix-cache.app.internal:5000"
       "https://cache.nixos.org"
       "https://cache.flox.dev"
       "https://devenv.cachix.org"
@@ -39,7 +38,6 @@ in
       "ai.cachix.org-1:N9dzRK+alWwoKXQlnn0H6aUx0lU/mspIoz8hMvGvbbc="
     ] ++ cfg.urls;
     nix.settings.trusted-public-keys = [
-      "minipc1.lab.internal:buUlsyg+xRqkUk0MWACmIyRUtHIOPQQzg7nc4qZCc4E="
       "bigbox2.lab.internal:hQVdN2RYFVq4hUu0L9h7VVJ+tpqdqmtHKYsHO+1WATs="
       "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
       "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
@@ -51,6 +49,8 @@ in
     nix.settings.trusted-users = [ "root" skygUser.name ];
     nix.settings.http-connections = 8;
     nix.settings.download-attempts = 10;
+    nix.settings.connect-timeout = 5;
+    nix.settings.narinfo-cache-negative-ttl = 60;
     nix.extraOptions = ''
       # Ensure we can still build when missing-server is not accessible
       fallback = true

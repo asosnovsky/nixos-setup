@@ -1,7 +1,7 @@
 { ... }:
 {
   imports = [
-    ./nix-serve.nix
+    ./harmonia.nix
     ./nfs-server.nix
     ./immich.nix
     ./linux-tracker.nix

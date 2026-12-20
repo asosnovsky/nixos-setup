@@ -7,9 +7,8 @@
     openFirewall = true;
     # Reachable only by its lab FQDN; the short name does not resolve.
     allowedHosts = [ "terra1.lab.internal" ];
-    # OTLP out to the collector on minipc1.
     settings.otel = {
-      enabled = true;
+      enabled = false;
       endpoint = "http://minipc1.lab.internal:4317";
       protocol = "grpc";
       export_logs = true;

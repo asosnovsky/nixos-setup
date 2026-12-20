@@ -26,12 +26,18 @@ export def "skyg remote" [
     if $cmd in [build boot switch] {
         let details = if $build_host == "" { $profile } else { $"($profile) via ($build_host)" }
         notify $"Starting ($cmd) for ($target)" $details
-        try {
+        let ok = (try {
             bash -c $runcmd
+            true
         } catch {|err|
             let reason = if $err.exit_code? != null { $"Exit code ($err.exit_code)" } else { $err.msg }
             notify $"($cmd) failed for ($target)" $reason
-            $err.raw
+            print $err.msg
+            false
+        })
+        # The lab cache gets every deployed system, upstream paths included.
+        if $ok and $cmd in [boot switch] {
+            cache-closure $target
         }
         notify $"($cmd) finished for ($target)" $details
     } else {
@@ -161,6 +167,7 @@ Starting parallel boots (concurrency: 2)..."
             } catch {
                 false
             })
+            if $ok { cache-closure $host }
             {host: $host, success: $ok}
         })
 

@@ -24,11 +24,13 @@ core/
 - **User** (`user.nix`): defines `skyg.user.{enable,name,fullName,email,extraGitConfigs}`.
   It only declares the options; `skyg.user.enable` is applied by
   `nixos/common/user-env/` (shell and CLI setup for the user and root).
-- **Substituters** (`nix-substituters.nix`): the standing list of caches (local `minipc1`
-  and `bigbox2` caches, cache.nixos.org, cachix caches for cuda/ai/noctalia/hyprland,
+- **Substituters** (`nix-substituters.nix`): the standing list of caches (the lab cache at
+  `nix-cache.app.internal:5000`, harmonia on `bigbox2`, cache.nixos.org, cachix caches for cuda/ai/noctalia/hyprland,
   flox, devenv) and the trusted public keys. Extra entries can be appended per-host via
   `skyg.core.substituters.{urls,keys}`. Also sets `http-connections = 8` and
-  `download-attempts = 10` so flaky links (Wi-Fi) don't disable cache.nixos.org mid-build.
+  `download-attempts = 10` so flaky links (Wi-Fi) don't disable cache.nixos.org mid-build,
+  `connect-timeout = 5` so a cache that is down costs seconds, and
+  `narinfo-cache-negative-ttl = 60` so fresh pushes are seen quickly.
 - **Lab CA trust** (`lab-ca.nix`): adds `configs/pki/lab-ca.crt` to
   `security.pki.certificateFiles` so every machine trusts the lab internal CA
   (created by `skyg ca init`, see `configs/pki/ABOUTME.md`). Eval fails if the

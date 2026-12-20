@@ -74,3 +74,26 @@ export def notify [title: string, body: string] {
         ^notify-send $title $body err> /dev/null
     } catch { null }
 }
+
+# Copy a deployed host's system closure to the bigbox2 cache and root it there,
+# so cleanup on bigbox2 keeps it. Keeps the newest 2 systems per host.
+# bigbox2 fetches what it can from upstream itself (-s); the rest streams
+# through this machine. A failed push only warns.
+export def cache-closure [target: string] {
+    if $target == "bigbox2" { return }
+    let host = $"root@($target).lab.internal"
+    let cache = "root@bigbox2.lab.internal"
+    let dir = $"/nix/var/nix/gcroots/cache/($target)"
+    try {
+        let sys = (bash -c $"ssh -o BatchMode=yes -o ConnectTimeout=5 ($host) 'readlink -f /nix/var/nix/profiles/system'" | str trim)
+        if not ($sys | str starts-with "/nix/store/") {
+            error make {msg: $"no system path on ($target)"}
+        }
+        let name = ($sys | path basename)
+        print $"Caching ($name) on bigbox2"
+        bash -c $"nix copy -s --no-check-sigs --from ssh-ng://($host) --to ssh-ng://($cache) ($sys)"
+        bash -c $"ssh -o BatchMode=yes ($cache) 'mkdir -p ($dir) && ln -sfn ($sys) ($dir)/($name) && cd ($dir) && ls -1t | tail -n +3 | xargs -r rm -f'"
+    } catch {|err|
+        print $"(ansi yellow)Cache push skipped for ($target): ($err.msg)(ansi reset)"
+    }
+}

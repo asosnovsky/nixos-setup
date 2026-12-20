@@ -1,7 +1,6 @@
 {
   imports = [
     ./tailscale.nix
-    ./nix-serve.nix
     ./docker-registry.nix
     ./gitea.nix
     ./gitea-container.nix
@@ -11,9 +10,10 @@
     ./audiobookshelf.nix
     ./buzz.nix
     ./linux-tracker.nix
-    ./otel-collector.nix
-    ./prometheus.nix
-    ./loki.nix
-    ./grafana.nix
+    # Monitoring stack, off for now. Trackers have otel export off to match.
+    # ./otel-collector.nix
+    # ./prometheus.nix
+    # ./loki.nix
+    # ./grafana.nix
   ];
 }
