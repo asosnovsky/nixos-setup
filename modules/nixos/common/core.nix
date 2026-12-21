@@ -48,6 +48,9 @@ in
 
         # shell tools
         wget
+
+        # nh diffs against remote hosts with dix
+        dix
       ])
       ++ [ skytop ]
       # On lean hosts, skip the heavy server/nix-dev extra tools.

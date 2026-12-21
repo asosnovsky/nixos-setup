@@ -25,6 +25,17 @@
   import shared
 }
 
+# Tell crawlers to stay out. Use on every public host except looprails.io.
+(disallow_bots) {
+  handle /robots.txt {
+    header Content-Type "text/plain; charset=utf-8"
+    respond <<TXT
+      User-agent: *
+      Disallow: /
+      TXT 200
+  }
+}
+
 nvr.home.sosnovsky.ca {
   import lan_only
   reverse_proxy {$NVR_IP}:11080
@@ -36,8 +47,12 @@ jellyfin.home.sosnovsky.ca {
 }
 
 castle.home.sosnovsky.ca {
-	import public_access
-	reverse_proxy castle.hub.internal
+  import public_access
+  import disallow_bots
+
+  handle {
+    reverse_proxy castle.hub.internal
+  }
 }
 
 immich.home.sosnovsky.ca {
@@ -52,7 +67,7 @@ portainer.home.sosnovsky.ca {
 
 gitea.skyg.ca {
   tls /etc/caddy/tls/gitea/fullchain.pem /etc/caddy/tls/gitea/key.pem
-  
+
   # Block Anthropic ClaudeBot (IP range 216.73.216.0/22, AWS-ANTHROPIC)
   @claudebot {
     remote_ip 216.73.216.0/22
@@ -60,8 +75,12 @@ gitea.skyg.ca {
   handle @claudebot {
     respond "Forbidden: ClaudeBot access not permitted" 403
   }
-  
-  reverse_proxy {$GITEA_IP}:80
+
+  import disallow_bots
+
+  handle {
+    reverse_proxy {$GITEA_IP}:80
+  }
 }
 
 # LoopRail telemetry: only looprail's own requests reach Umami.
@@ -93,6 +112,29 @@ gitea.skyg.ca {
       }
     }
   }
+  @site_telemetry {
+    method POST
+    path /t/site
+    header Content-Type application/json*
+    header Origin https://looprails.io
+  }
+  handle @site_telemetry {
+    request_body {
+      max_size 16KB
+    }
+    rewrite * /api/send
+    reverse_proxy {$UMAMI_IP}:3000 {
+      header_up -X-Forwarded-For
+      header_up -X-Real-IP
+      header_up -Forwarded
+      header_up -CF-Connecting-IP
+      header_up -True-Client-IP
+      header_up -X-Client-IP
+      transport http {
+        keepalive off
+      }
+    }
+  }
   handle /t/* {
     respond 404
   }
@@ -102,6 +144,7 @@ gitea.skyg.ca {
 looprails.io {
   tls /etc/caddy/tls/looprails/fullchain.pem /etc/caddy/tls/looprails/key.pem
   import looprail_telemetry
+  encode zstd gzip
 
   handle /robots.txt {
     root * /srv/static

@@ -1605,11 +1605,11 @@
         "rev": "24b0f1e69ab414148f86c3bac069882c0af0e327",
         "revCount": 2844,
         "type": "git",
-        "url": "ssh://git@github.com/SkyG-Org/LoopRail.git"
+        "url": "ssh://git@github.com/SkyG-Org/Looprails.git"
       },
       "original": {
         "type": "git",
-        "url": "ssh://git@github.com/SkyG-Org/LoopRail.git"
+        "url": "ssh://git@github.com/SkyG-Org/Looprails.git"
       }
     },
     "looprail_2": {

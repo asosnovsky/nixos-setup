@@ -9,7 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     looprail = {
-      url = "git+ssh://git@github.com/SkyG-Org/LoopRail.git";
+      url = "git+ssh://git@github.com/SkyG-Org/Looprails.git";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     skyg-linux-tracker = {

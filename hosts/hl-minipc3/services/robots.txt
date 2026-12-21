@@ -1,5 +1,4 @@
-User-agent: ClaudeBot
-Disallow: /
-
 User-agent: *
 Allow: /
+
+Sitemap: https://looprails.io/sitemap.xml

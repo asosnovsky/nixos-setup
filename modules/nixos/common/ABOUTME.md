@@ -30,7 +30,7 @@ common/
 
 ## Notable details
 
-- **`core.nix`** installs `skytop` (`bin/skytop`) on every host, sets `time.timeZone = "America/Toronto"`, `i18n` to `en_CA.UTF-8`, and enables
+- **`core.nix`** setups common core packages and configurations.
   `programs.nh` with auto-clean (`--keep-since 7d --keep 5`, overridable per host via
   `programs.nh.clean.extraArgs`) as the single GC mechanism — no separate cron jobs or
   `nix.gc.automatic`. `skyg.nixos.common.nh.flake` sets the flake path per host.

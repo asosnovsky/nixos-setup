@@ -203,9 +203,11 @@ Report written to ($report_file)"
     print $report
 }
 
-# Build every online remote (except fwbook) in the background, one at a time.
-# As each build finishes, ask whether to switch it, only boot it, or skip it.
-# Builds keep going while a question is open. Deploys the exact built path.
+# Build every online remote (except fwbook) in the background, one at a time,
+# and copy each build to its host. As each one is ready, show its diff (dix on
+# the host) and ask whether to switch it, only boot it, or skip it. No diff, no
+# prompt: the host is marked failed. Builds keep going while a question is open.
+# Deploys the exact built path.
 # Logs go to .tmp/switch-all/<host>.log, the report to .tmp/switch-report.txt
 export def "skyg remote switch-all" [] {
     cd $REPO_ROOT
@@ -229,19 +231,25 @@ export def "skyg remote switch-all" [] {
     let online_hosts = $checked | where online | get host
     let offline = $checked | where not online | get host
 
-    # Phase 2: build in a background job; it sends each result to the main thread (id 0).
-    # Build output goes to a log file so it does not mix with the prompts.
+    # Phase 2: build and copy in a background job; it sends each result to the
+    # main thread (id 0). Output goes to a log file so it does not mix with the prompts.
     if ($online_hosts | length) > 0 {
         print $"\nBuilding ($online_hosts | length) host\(s\) in the background. Logs: ($out_dir)/<host>.log"
         job spawn --description "switch-all builds" {
             for host in $online_hosts {
                 let link = $"($out_dir)/hl-($host)"
-                let ok = (try {
-                    bash -c $"cd ($REPO_ROOT) && nh os build -o ($link) .#hl-($host) > ($out_dir)/($host).log 2>&1"
+                let log = $"($out_dir)/($host).log"
+                let built = (try {
+                    bash -c $"cd ($REPO_ROOT) && nh os build -o ($link) .#hl-($host) > ($log) 2>&1"
                     true
                 } catch { false })
-                let path = if $ok { $link | path expand } else { "" }
-                {host: $host, ok: $ok, path: $path} | job send 0
+                let path = if $built { $link | path expand } else { "" }
+                let copied = $built and (try {
+                    bash -c $"nix copy --to ssh-ng://root@($host).lab.internal ($path) >> ($log) 2>&1"
+                    true
+                } catch { false })
+                let error = if not $built { "build" } else if not $copied { "copy" } else { "" }
+                {host: $host, error: $error, path: $path} | job send 0
             }
         } | ignore
     }
@@ -251,18 +259,31 @@ export def "skyg remote switch-all" [] {
     mut booted = []
     mut declined = []
     mut build_failed = []
+    mut copy_failed = []
+    mut diff_failed = []
     mut deploy_failed = []
     for _ in $online_hosts {
         let r = job recv
         let host = $r.host
-        if not $r.ok {
-            print $"\n(ansi red)BUILD FAILED(ansi reset): ($host) - see ($out_dir)/($host).log"
-            notify $"Build failed for ($host)" $"($out_dir)/($host).log"
-            $build_failed = ($build_failed | append $host)
+        if $r.error != "" {
+            print $"\n(ansi red)($r.error | str uppercase) FAILED(ansi reset): ($host) - see ($out_dir)/($host).log"
+            notify $"($r.error) failed for ($host)" $"($out_dir)/($host).log"
+            if $r.error == "build" { $build_failed = ($build_failed | append $host) } else { $copy_failed = ($copy_failed | append $host) }
             continue
         }
 
         print $"\n(ansi green_bold)hl-($host) built(ansi reset) -> ($r.path)"
+        # Never ask without a diff: no dix on the host (or any error) fails it.
+        let diffed = (try {
+            bash -c $"ssh -o BatchMode=yes root@($host).lab.internal 'dix /run/current-system ($r.path)'"
+            true
+        } catch { false })
+        if not $diffed {
+            print $"(ansi red)DIFF FAILED(ansi reset): ($host) - is dix installed on it? Not asking to switch."
+            notify $"Diff failed for ($host)" "Not asking to switch"
+            $diff_failed = ($diff_failed | append $host)
+            continue
+        }
         notify $"($host) built - confirm in terminal" "Switch, boot only, or skip?"
         let answer = (input $"Switch ($host)? [y]es / [b]oot only / [N]o: " | str trim | str lowercase)
         let cmd = match $answer {
@@ -303,12 +324,14 @@ Switched: ($switched | length) - ($switched | str join ', ')
 Boot only: ($booted | length) - ($booted | str join ', ')
 Declined: ($declined | length) - ($declined | str join ', ')
 Build failed: ($build_failed | length) - ($build_failed | str join ', ')
+Copy failed: ($copy_failed | length) - ($copy_failed | str join ', ')
+Diff failed: ($diff_failed | length) - ($diff_failed | str join ', ')
 Deploy failed: ($deploy_failed | length) - ($deploy_failed | str join ', ')
 Offline: ($offline | length) - ($offline | str join ', ')
 "
 
     $report | save -f $report_file
-    notify "Remote switch run finished" $"Switched: ($switched | length). Boot only: ($booted | length). Failed: (($build_failed | length) + ($deploy_failed | length))\n($report_file)"
+    notify "Remote switch run finished" $"Switched: ($switched | length). Boot only: ($booted | length). Failed: (($build_failed | length) + ($copy_failed | length) + ($diff_failed | length) + ($deploy_failed | length))\n($report_file)"
     print $"
 Report written to ($report_file)"
     print $report
