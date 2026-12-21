@@ -8,7 +8,8 @@ and a couple of nixpkgs overlays/workarounds live.
 
 ```
 core/
-├── default.nix          # Entry point: imports the files below + overlays + remote builder
+├── default.nix          # Entry point: imports the files below + overlays
+├── remote-builders.nix  # bigbox1 + fwdesk as remote builders: key, pinned host keys, access
 ├── user.nix             # skyg.user.* — options for the main user
 ├── nix-substituters.nix # skyg.core.substituters.* — binary caches & trusted keys
 └── lab-ca.nix           # Fleet-wide trust of the lab internal CA (configs/pki/lab-ca.crt)
@@ -18,9 +19,13 @@ core/
 
 - **Overlays** (`default.nix`): exposes the `pkgs/` packages — `colibri` (+`colibri-rocm`), `llama-cpp-halo` (+ cpu/cuda), `niri-touchscreen-gestures`,
   `buzz-desktop`, `buzz-cli`, `delta-editor`, `grok-bot` — plus flake inputs `herdr`, `flox_dev`, `skygqts`, `hermenix`. Also patches `python3Packages.pipx` to skip its flaky install check on nixpkgs 26.05.
-- **Distributed builds** (`default.nix`): registers `bigbox1.lab.internal` and
-  `fwdesk.lab.internal` as remote `x86_64-linux` build machines and enables
-  `builders-use-substitutes`.
+- **Distributed builds** (`remote-builders.nix`): registers `bigbox1.lab.internal` and
+  `fwdesk.lab.internal` as remote build machines and enables `builders-use-substitutes`.
+  The nix-daemon logs in as root with its own key, `/etc/nix/builder_ed25519`, made once
+  per client by hand (not in the repo). The builders' host keys are pinned from
+  `nixos/common/diagnix/hosts.nix`. Each client's public key goes in `clientKeys`; the
+  builders accept those only for `nix-daemon --stdio`. A client without the key falls
+  back to building locally.
 - **User** (`user.nix`): defines `skyg.user.{enable,name,fullName,email,extraGitConfigs}`.
   It only declares the options; `skyg.user.enable` is applied by
   `nixos/common/user-env/` (shell and CLI setup for the user and root).

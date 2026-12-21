@@ -4,6 +4,7 @@
     ./user.nix
     ./nix-substituters.nix
     ./lab-ca.nix
+    ./remote-builders.nix
   ];
   options = {
     skyg.rootDir = lib.mkOption {
@@ -54,39 +55,5 @@
         ];
       })
     ];
-    # Remote Builder
-    nix.buildMachines = [
-      {
-        hostName = "root@bigbox1.lab.internal";
-        systems = [ "x86_64-linux" "aarch64-linux" ];
-        protocol = "ssh-ng";
-        maxJobs = 25;
-        speedFactor = 2;
-        supportedFeatures = [
-          "nixos-test"
-          "benchmark"
-          "big-parallel"
-          "kvm"
-        ];
-        mandatoryFeatures = [ ];
-      }
-      {
-        hostName = "root@fwdesk.lab.internal";
-        systems = [ "x86_64-linux" "aarch64-linux" ];
-        protocol = "ssh-ng";
-        maxJobs = 50;
-        speedFactor = 4;
-        supportedFeatures = [
-          "nixos-test"
-          "benchmark"
-          "big-parallel"
-          "kvm"
-        ];
-        mandatoryFeatures = [ ];
-      }
-    ];
-    nix.distributedBuilds = true;
-    # useful when the builder has a faster internet connection than yours
-    nix.settings.builders-use-substitutes = true;
   };
 }

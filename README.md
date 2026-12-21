@@ -67,6 +67,7 @@ Inside this repo, every package in `pkgs/` is available as `pkgs.<name>` through
 | `skyg remote status <target>`   | Show one host's status                                                                                                                                                            |
 | `skyg remote status --all`      | Show all hosts: generation, pending reboot, needs rebuild                                                                                                                         |
 | `skyg remote boot-all`          | Run `boot` on every online remote (skips this machine)                                                                                                                            |
+| `skyg remote switch-all`        | Build every online remote in the background; as each build ends, ask to switch, boot only, or skip it                                                                             |
 | `skyg remote reboot-pending`    | Reboot hosts whose booted system differs from the current one, one at a time, after confirmation                                                                                  |
 
 Example: `skyg remote switch bigbox1` deploys `hl-bigbox1` to `root@bigbox1.lab.internal`.

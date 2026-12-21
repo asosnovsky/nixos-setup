@@ -203,6 +203,117 @@ Report written to ($report_file)"
     print $report
 }
 
+# Build every online remote (except fwbook) in the background, one at a time.
+# As each build finishes, ask whether to switch it, only boot it, or skip it.
+# Builds keep going while a question is open. Deploys the exact built path.
+# Logs go to .tmp/switch-all/<host>.log, the report to .tmp/switch-report.txt
+export def "skyg remote switch-all" [] {
+    cd $REPO_ROOT
+    let current_host = "fwbook"
+    let out_dir = $"($REPO_ROOT)/.tmp/switch-all"
+    let report_file = ".tmp/switch-report.txt"
+    mkdir $out_dir
+
+    let all_hosts = remote_targets | where {|h| $h != $current_host }
+    print $"Found ($all_hosts | length) candidate hosts excluding ($current_host)"
+
+    # Phase 1: SSH reachability checks
+    let checked = ($all_hosts | each {|host|
+        let online = (try {
+            bash -c $"ssh -o BatchMode=yes -o ConnectTimeout=3 -o StrictHostKeyChecking=accept-new root@($host).lab.internal 'true' >/dev/null 2>&1"
+            true
+        } catch { false })
+        if $online { print $"(ansi green)ONLINE(ansi reset): ($host)" } else { print $"(ansi yellow)OFFLINE(ansi reset): ($host)" }
+        {host: $host, online: $online}
+    })
+    let online_hosts = $checked | where online | get host
+    let offline = $checked | where not online | get host
+
+    # Phase 2: build in a background job; it sends each result to the main thread (id 0).
+    # Build output goes to a log file so it does not mix with the prompts.
+    if ($online_hosts | length) > 0 {
+        print $"\nBuilding ($online_hosts | length) host\(s\) in the background. Logs: ($out_dir)/<host>.log"
+        job spawn --description "switch-all builds" {
+            for host in $online_hosts {
+                let link = $"($out_dir)/hl-($host)"
+                let ok = (try {
+                    bash -c $"cd ($REPO_ROOT) && nh os build -o ($link) .#hl-($host) > ($out_dir)/($host).log 2>&1"
+                    true
+                } catch { false })
+                let path = if $ok { $link | path expand } else { "" }
+                {host: $host, ok: $ok, path: $path} | job send 0
+            }
+        } | ignore
+    }
+
+    # Phase 3: ask for each build as it arrives
+    mut switched = []
+    mut booted = []
+    mut declined = []
+    mut build_failed = []
+    mut deploy_failed = []
+    for _ in $online_hosts {
+        let r = job recv
+        let host = $r.host
+        if not $r.ok {
+            print $"\n(ansi red)BUILD FAILED(ansi reset): ($host) - see ($out_dir)/($host).log"
+            notify $"Build failed for ($host)" $"($out_dir)/($host).log"
+            $build_failed = ($build_failed | append $host)
+            continue
+        }
+
+        print $"\n(ansi green_bold)hl-($host) built(ansi reset) -> ($r.path)"
+        notify $"($host) built - confirm in terminal" "Switch, boot only, or skip?"
+        let answer = (input $"Switch ($host)? [y]es / [b]oot only / [N]o: " | str trim | str lowercase)
+        let cmd = match $answer {
+            "y" | "yes" => "switch",
+            "b" | "boot" => "boot",
+            _ => "",
+        }
+        if $cmd == "" {
+            print $"Skipped ($host)"
+            $declined = ($declined | append $host)
+            continue
+        }
+
+        let runcmd = $"nh os ($cmd) --target-host root@($host).lab.internal ($out_dir)/hl-($host)"
+        print $runcmd
+        notify $"Starting ($cmd) for ($host)" $r.path
+        let ok = (try {
+            bash -c $runcmd
+            true
+        } catch { false })
+        if $ok {
+            cache-closure $host
+            notify $"($cmd) finished for ($host)" $r.path
+            if $cmd == "switch" { $switched = ($switched | append $host) } else { $booted = ($booted | append $host) }
+        } else {
+            print $"(ansi red)($cmd | str uppercase) FAILED(ansi reset): ($host)"
+            notify $"($cmd) failed for ($host)" $r.path
+            $deploy_failed = ($deploy_failed | append $host)
+        }
+    }
+
+    # Write report
+    let timestamp = date now | format date "%Y-%m-%d %H:%M:%S"
+    let report = $"Switch Report - ($timestamp)
+
+Total hosts considered: ($all_hosts | length)
+Switched: ($switched | length) - ($switched | str join ', ')
+Boot only: ($booted | length) - ($booted | str join ', ')
+Declined: ($declined | length) - ($declined | str join ', ')
+Build failed: ($build_failed | length) - ($build_failed | str join ', ')
+Deploy failed: ($deploy_failed | length) - ($deploy_failed | str join ', ')
+Offline: ($offline | length) - ($offline | str join ', ')
+"
+
+    $report | save -f $report_file
+    notify "Remote switch run finished" $"Switched: ($switched | length). Boot only: ($booted | length). Failed: (($build_failed | length) + ($deploy_failed | length))\n($report_file)"
+    print $"
+Report written to ($report_file)"
+    print $report
+}
+
 export def "skyg remote status" [
     target?: string@remote_targets,
     --all  # Check status of all remote hosts
