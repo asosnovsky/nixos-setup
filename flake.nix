@@ -73,8 +73,8 @@
 
     # Secrets management
     agenix.url = "github:ryantm/agenix";
-
-
+    # Random
+    superlogical-rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
     herdr.url = "github:herdrdev/herdr";
     # Declarative disk partitioning (for nixos-anywhere installs)
     disko = {
@@ -114,6 +114,7 @@
     , agenix
     , hermes-agent
     , herdr
+    , superlogical-rex
     , disko
     , buildbot-nix
     }:
@@ -191,6 +192,7 @@
                 hhstream
                 flox
                 determinate
+                superlogical-rex
                 herdr
                 ;
             };

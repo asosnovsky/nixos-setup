@@ -1655,11 +1655,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797843979,
-        "narHash": "sha256-j6cf2ysFw9boNdp0PqoqljvBYP5xhUiRt06KMtIh3cE=",
+        "lastModified": 1797883060,
+        "narHash": "sha256-yvBkPY1mEaJV4cHMMUL6P3t0VgTaNPcbKRHt8vyRm+w=",
         "ref": "refs/heads/main",
-        "rev": "ce2e3ae521a8f163713d858c4ea4b02b5fcf5d8f",
-        "revCount": 1790,
+        "rev": "9ee8fb9996fc8f122d4eecdb21ac27e19b9ef032",
+        "revCount": 1793,
         "type": "git",
         "url": "ssh://git@github.com/SkyG-Org/nBot.git"
       },
@@ -2057,6 +2057,19 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs_15": {
+      "locked": {
+        "lastModified": 1789632929,
+        "narHash": "sha256-j08lBbqaYwjsW0xy6Dh4MNZpQ/oSvLU1MLAo38OXphM=",
+        "rev": "a32edd7654519351e48e80372a928df336394670",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1075288.a32edd765451/nixexprs.tar.xz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1794872590,
@@ -2380,6 +2393,7 @@
         "skyg-linux-tracker": "skyg-linux-tracker",
         "skygqts": "skygqts",
         "stylix": "stylix",
+        "superlogical-rex": "superlogical-rex",
         "systems": "systems_4"
       }
     },
@@ -2516,6 +2530,21 @@
         "ref": "release-26.11",
         "repo": "stylix",
         "type": "github"
+      }
+    },
+    "superlogical-rex": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_15"
+      },
+      "locked": {
+        "lastModified": 1796314905,
+        "narHash": "sha256-XsMHbwTwIsvGv53ffvOh1uXjt6u3FiDJWQxrCCQEXO0=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/stable/1.0.1.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
       }
     },
     "systems": {

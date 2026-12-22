@@ -48,6 +48,7 @@ let
     specialArgs.hermes-agent.nixosModules.default
     specialArgs.hhstream.nixosModules.default
     specialArgs.skyg-linux-tracker.nixosModules.default
+    specialArgs.superlogical-rex.nixosModules.default
     { programs.nix-index-database.comma.enable = true; }
   ];
   allUnstablePkgs = eachSystem (

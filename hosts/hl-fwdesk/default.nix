@@ -91,6 +91,7 @@ in
     networkDrives.enable = true;
   };
 
+  services.rex.enable = true;
   users.users.ari.extraGroups = [
     "input"
     "wheel"
@@ -100,6 +101,7 @@ in
     "render"
     "video"
     "docker"
+    "rex"
   ];
 
   programs.dms-greeter = {
