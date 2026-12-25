@@ -40,6 +40,7 @@ in
   "secrets/github-looprail-runner-token-fwdesk.age".publicKeys = [ ari fwdesk ];
   "secrets/github-looprail-runner-token-minipc1.age".publicKeys = [ ari minipc1 ];
   "secrets/github-looprail-runner-token-minipc2.age".publicKeys = [ ari minipc2 ];
+  "secrets/github-looprail-runner-token-minipc3.age".publicKeys = [ ari minipc3 ];
 
   # Buzz stack env (minipc1)
   "secrets/buzz-env.age".publicKeys = [ ari minipc1 ];

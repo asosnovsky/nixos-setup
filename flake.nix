@@ -176,6 +176,7 @@
                 github-looprail-runner-token-fwdesk = ./secrets/github-looprail-runner-token-fwdesk.age;
                 github-looprail-runner-token-minipc1 = ./secrets/github-looprail-runner-token-minipc1.age;
                 github-looprail-runner-token-minipc2 = ./secrets/github-looprail-runner-token-minipc2.age;
+                github-looprail-runner-token-minipc3 = ./secrets/github-looprail-runner-token-minipc3.age;
               };
               inherit
                 hyprlauncher
