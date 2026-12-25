@@ -7,6 +7,7 @@
     ./stack2.nix
     ./timers.nix
     ./linux-tracker.nix
+    ./github-runners.nix
     ./umami.nix
   ];
 }

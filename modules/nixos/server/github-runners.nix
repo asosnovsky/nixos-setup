@@ -2,7 +2,7 @@
 let
   cfg = config.skyg.nixos.server.githubRunners;
   stateVersion = config.system.stateVersion;
-
+  hostName = config.skyg.core.hostName;
   enabledPools = lib.filterAttrs (_: pool: pool.enable) cfg.pools;
 
   # Go caches built programs, and they point at the glibc they were linked
@@ -190,8 +190,7 @@ in
           (i:
             let
               runner = "${name}-runner-${toString i}";
-              runnerName = "runner-${toString i}";
-              # On disk, not /run: /run is tmpfs and counts against MemoryMax.
+              runnerName = "${hostName}-runner-${toString i}";
               workDir = "/var/lib/github-runner-work/${runnerName}";
             in
             {

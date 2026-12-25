@@ -10,6 +10,7 @@
     ./audiobookshelf.nix
     ./buzz.nix
     ./linux-tracker.nix
+    ./github-runners.nix
     # Monitoring stack, off for now. Trackers have otel export off to match.
     # ./otel-collector.nix
     # ./prometheus.nix

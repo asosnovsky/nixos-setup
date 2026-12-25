@@ -10,5 +10,6 @@
     # ./buildbot.nix
     ./linux-tracker.nix
     ./nbot.nix
+    ./github-runners.nix
   ];
 }

@@ -173,6 +173,9 @@
                 nbot-cluster-hl-fws1 = ./secrets/nbot-cluster-hl-fws1.age;
                 github-runner-token-fws1 = ./secrets/github-runner-token-fws1.age;
                 github-looprail-runner-token-fws1 = ./secrets/github-looprail-runner-token-fws1.age;
+                github-looprail-runner-token-fwdesk = ./secrets/github-looprail-runner-token-fwdesk.age;
+                github-looprail-runner-token-minipc1 = ./secrets/github-looprail-runner-token-minipc1.age;
+                github-looprail-runner-token-minipc2 = ./secrets/github-looprail-runner-token-minipc2.age;
               };
               inherit
                 hyprlauncher
