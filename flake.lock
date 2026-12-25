@@ -1599,11 +1599,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797861293,
-        "narHash": "sha256-vgDfjad9fsjfPTCQ+qjvBfLaET37n0N4F7vA1F2gkdM=",
+        "lastModified": 1798159548,
+        "narHash": "sha256-yIG8kPA7dd13Ev1XoFLueHALmxdGW5m1JpAC9zfMmto=",
         "ref": "refs/heads/main",
-        "rev": "24b0f1e69ab414148f86c3bac069882c0af0e327",
-        "revCount": 2844,
+        "rev": "611b56c870ab3c6d6c46a8bdca7a4e1274b24f8e",
+        "revCount": 2896,
         "type": "git",
         "url": "ssh://git@github.com/SkyG-Org/Looprails.git"
       },
@@ -1655,11 +1655,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797883060,
-        "narHash": "sha256-yvBkPY1mEaJV4cHMMUL6P3t0VgTaNPcbKRHt8vyRm+w=",
+        "lastModified": 1798150472,
+        "narHash": "sha256-CylWjc3h/lS0pHkkJ0hPewabHct2MyQ2JX9CtgBjsXE=",
         "ref": "refs/heads/main",
-        "rev": "9ee8fb9996fc8f122d4eecdb21ac27e19b9ef032",
-        "revCount": 1793,
+        "rev": "311cd12c5bc28f45bac4062d12dd143f8ad7d141",
+        "revCount": 1808,
         "type": "git",
         "url": "ssh://git@github.com/SkyG-Org/nBot.git"
       },

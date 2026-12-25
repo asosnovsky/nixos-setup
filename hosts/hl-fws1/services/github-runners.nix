@@ -14,7 +14,7 @@
 
     pools.looprails = {
       enable = true;
-      url = "https://github.com/SkyG-Org/LoopRail";
+      url = "https://github.com/SkyG-Org/Looprails";
       tokenSecretFile = skyg-secrets.github-looprail-runner-token-fws1;
       count = 4;
       labels = [ "fws1" "nixos" "go" ];

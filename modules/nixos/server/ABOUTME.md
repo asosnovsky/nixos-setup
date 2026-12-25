@@ -16,6 +16,9 @@ server/
 │                  #   GitHub runner pools, each in its own containers + cache dir.
 │                  #   The Go build cache is cleared after each GC (nh-clean / nix-gc):
 │                  #   cached programs point at glibc paths GC may delete.
+│                  #   Work dir is /var/lib/github-runner-work/<runner> (disk), not
+│                  #   /run (tmpfs eats MemoryMax). A daily timer restarts idle
+│                  #   runners so the service wipes it.
 ├── acme/          # skyg.server.acme — Let's Encrypt certs via DNS-01 (lego), no internet exposure
 ├── arrs/          # *arr media-automation stack (prowlarr/sonarr/radarr) + postgres
 ├── dns/           # Local DNS resolver, certbot, local CA

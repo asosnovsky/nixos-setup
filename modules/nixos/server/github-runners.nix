@@ -188,7 +188,13 @@ in
         let pool = enabledPools.${name}; in
         map
           (i:
-            let runner = "${name}-runner-${toString i}"; in {
+            let
+              runner = "${name}-runner-${toString i}";
+              runnerName = "runner-${toString i}";
+              # On disk, not /run: /run is tmpfs and counts against MemoryMax.
+              workDir = "/var/lib/github-runner-work/${runnerName}";
+            in
+            {
               name = runner;
               value = {
                 autoStart = true;
@@ -210,9 +216,37 @@ in
                   users.groups.${cfg.user}.gid = cfg.gid;
                   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-                  services.github-runners."runner-${toString i}" = {
+                  systemd.tmpfiles.rules = [
+                    "d ${workDir} 0700 ${cfg.user} ${cfg.user} -"
+                  ];
+
+                  # The runner wipes workDir on start. Restart it daily when
+                  # no job is running, so old checkouts don't pile up.
+                  systemd.services."github-runner-clean-${runnerName}" = {
+                    description = "Clean ${runnerName} work dir when idle";
+                    path = [ pkgs.procps pkgs.systemd ];
+                    script = ''
+                      if pgrep -f Runner.Worker >/dev/null; then
+                        echo "job running, skipping"
+                        exit 0
+                      fi
+                      systemctl restart github-runner-${runnerName}.service
+                    '';
+                    serviceConfig.Type = "oneshot";
+                  };
+                  systemd.timers."github-runner-clean-${runnerName}" = {
+                    wantedBy = [ "timers.target" ];
+                    timerConfig = {
+                      OnCalendar = "*-*-* 04:00:00";
+                      RandomizedDelaySec = "30m";
+                      Persistent = true;
+                    };
+                  };
+
+                  services.github-runners.${runnerName} = {
                     enable = true;
-                    name = "runner-${toString i}";
+                    name = runnerName;
+                    inherit workDir;
                     replace = true;
                     url = pool.url;
                     tokenFile = "${pool.credentialsDir}/token";
